@@ -1,0 +1,47 @@
+{
+  "lead_id": "B04",
+  "run_id": "run-local",
+  "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
+  "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+  "original_steps": 9,
+  "shrunk_steps_count": 3,
+  "probes_used": 9,
+  "counterfactual_regressed_on_pr": true,
+  "disposition": {
+    "disposition": "confirmed",
+    "lead_id": "B04",
+    "oracle_id": "tier2.no_stale_overcharge",
+    "shrunk_steps": [
+      {
+        "step_index": 0,
+        "action": {
+          "kind": "open",
+          "url": "/shop"
+        },
+        "expected_route": "/shop"
+      },
+      {
+        "step_index": 7,
+        "action": {
+          "kind": "fill",
+          "target": "[data-testid=\"promo-input\"]",
+          "value": "VIP50"
+        },
+        "expected_route": null
+      },
+      {
+        "step_index": 8,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"apply-promo\"]"
+        },
+        "expected_route": null
+      }
+    ],
+    "replays_failed": 3,
+    "replays_total": 3,
+    "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
+    "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+    "ledger_seq": 0
+  }
+}

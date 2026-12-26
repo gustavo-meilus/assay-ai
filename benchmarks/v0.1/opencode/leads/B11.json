@@ -1,0 +1,26 @@
+{
+  "lead_id": "B11",
+  "oracle_id": "tier2.openapi_invoice_schema",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/billing/invoice"
+      },
+      "expected_route": "/billing/invoice"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"fetch-invoice\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

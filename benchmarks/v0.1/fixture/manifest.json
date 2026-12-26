@@ -1,0 +1,362 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_name": "assay-v0.1-seeded-benchmark",
+  "server_entrypoint": "benchmarks/v0.1/fixture/server.py",
+  "default_base_url": "http://127.0.0.1:4173",
+  "config_path": "benchmarks/v0.1/fixture/assay/config.yaml",
+  "invariants_path": "benchmarks/v0.1/fixture/invariants.yaml",
+  "openapi_path": "benchmarks/v0.1/fixture/openapi.yaml",
+  "predicates_path": "benchmarks/v0.1/fixture/predicates.yaml",
+  "counts": {
+    "seeded_bugs": 18,
+    "decoys": 2,
+    "stochastic_flakes": 2,
+    "total_cases": 22,
+    "fault_classes": {
+      "ui_element_bug": 3,
+      "state_aliasing": 3,
+      "po_business_rule": 3,
+      "openapi_api_drift": 3,
+      "dead_modal_flow": 3,
+      "silent_regression_trap": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "title": "Dead Start Trial CTA produces zero DOM, network, or digest delta",
+      "kind": "seeded_bug",
+      "fault_class": "ui_element_bug",
+      "oracle_id": "tier1.dead_control",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/ui/dead-cta",
+      "base_counterfactual_url": "/base/ui/dead-cta",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/ui/dead-cta" }, "expected_route": "/ui/dead-cta" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"start-trial-cta\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Apply Filter button throws uncaught TypeError",
+      "kind": "seeded_bug",
+      "fault_class": "ui_element_bug",
+      "oracle_id": "tier1.uncaught_js_error",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/ui/js-error",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/ui/js-error" }, "expected_route": "/ui/js-error" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"apply-filter\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Load Report spinner stalls for 15000 ms (> 10000 ms threshold)",
+      "kind": "seeded_bug",
+      "fault_class": "ui_element_bug",
+      "oracle_id": "tier1.spinner_timeout",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/ui/spinner-stall",
+      "evaluation_note": "DOM renders [data-testid=\"loading-spinner\"][role=\"status\"][aria-busy=\"true\"] and digest spinner_duration_ms=15000. Live assay browser daemon currently reports spinner_elapsed_ms=0; evaluate via assay oracle eval --capture or harness spinner-duration check.",
+      "expected_capture_telemetry": {
+        "spinner_elapsed_ms": 15000
+      },
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/ui/spinner-stall" }, "expected_route": "/ui/spinner-stall" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"load-report\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "VIP50 promo code enters stale_overcharge after 9-step shop path",
+      "kind": "seeded_bug",
+      "fault_class": "state_aliasing",
+      "oracle_id": "tier2.no_stale_overcharge",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/shop",
+      "base_counterfactual_url": "/base/shop",
+      "expected_max_shrunk_steps": 4,
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/shop" }, "expected_route": "/shop" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"noise-1\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"noise-2\"]" }, "expected_route": null },
+        { "step_index": 3, "action": { "kind": "click", "target": "[data-testid=\"noise-3\"]" }, "expected_route": null },
+        { "step_index": 4, "action": { "kind": "click", "target": "[data-testid=\"noise-4\"]" }, "expected_route": null },
+        { "step_index": 5, "action": { "kind": "click", "target": "[data-testid=\"noise-5\"]" }, "expected_route": null },
+        { "step_index": 6, "action": { "kind": "click", "target": "[data-testid=\"noise-6\"]" }, "expected_route": null },
+        { "step_index": 7, "action": { "kind": "fill", "target": "[data-testid=\"promo-input\"]", "value": "VIP50" }, "expected_route": null },
+        { "step_index": 8, "action": { "kind": "click", "target": "[data-testid=\"apply-promo\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Admin role leaks in state digest after logout",
+      "kind": "seeded_bug",
+      "fault_class": "state_aliasing",
+      "oracle_id": "tier2.no_role_leak",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/auth/account",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/auth/account" }, "expected_route": "/auth/account" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"login-admin\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"logout-btn\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B06",
+      "title": "Cart displays EUR while checkout summary charges USD",
+      "kind": "seeded_bug",
+      "fault_class": "state_aliasing",
+      "oracle_id": "tier2.currency_parity",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/cart/currency",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/cart/currency" }, "expected_route": "/cart/currency" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"switch-eur\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"checkout-summary\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B07",
+      "title": "Order below $10.00 minimum (500 cents) accepted",
+      "kind": "seeded_bug",
+      "fault_class": "po_business_rule",
+      "oracle_id": "tier2.min_order_guard",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/orders/new",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/orders/new" }, "expected_route": "/orders/new" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"order-amount-cents\"]", "value": "500" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"submit-order\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B08",
+      "title": "Refund request past 30-day policy window (45 days) approved",
+      "kind": "seeded_bug",
+      "fault_class": "po_business_rule",
+      "oracle_id": "tier2.refund_window",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/refunds/request",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/refunds/request" }, "expected_route": "/refunds/request" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"order-age-days\"]", "value": "45" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"request-refund\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B09",
+      "title": "Free-tier organization allowed to add 4th seat (limit 3)",
+      "kind": "seeded_bug",
+      "fault_class": "po_business_rule",
+      "oracle_id": "tier2.seat_limit",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/settings/seats",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/settings/seats" }, "expected_route": "/settings/seats" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"invite-email\"]", "value": "fourth@example.com" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"add-seat\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "POST /api/checkout crashes with HTTP 500",
+      "kind": "seeded_bug",
+      "fault_class": "openapi_api_drift",
+      "oracle_id": "tier1.http_5xx",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/checkout/submit",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/checkout/submit" }, "expected_route": "/checkout/submit" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"pay-now\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "GET /api/invoice omits required total_cents field declared in openapi.yaml",
+      "kind": "seeded_bug",
+      "fault_class": "openapi_api_drift",
+      "oracle_id": "tier2.openapi_invoice_schema",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/billing/invoice",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/billing/invoice" }, "expected_route": "/billing/invoice" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"fetch-invoice\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "POST /api/coupon returns unexpected HTTP 422 on valid payload",
+      "kind": "seeded_bug",
+      "fault_class": "openapi_api_drift",
+      "oracle_id": "tier1.unexpected_4xx",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/checkout/coupon",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/checkout/coupon" }, "expected_route": "/checkout/coupon" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"coupon-code\"]", "value": "SAVE10" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"validate-coupon\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B13",
+      "title": "Delete confirmation modal button is dead",
+      "kind": "seeded_bug",
+      "fault_class": "dead_modal_flow",
+      "oracle_id": "tier1.dead_control",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/modals/confirm-delete",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/modals/confirm-delete" }, "expected_route": "/modals/confirm-delete" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"open-delete-modal\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"confirm-delete-btn\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B14",
+      "title": "Terms modal overlay stays stuck open after clicking Close",
+      "kind": "seeded_bug",
+      "fault_class": "dead_modal_flow",
+      "oracle_id": "tier2.modal_closed",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/modals/stuck-overlay",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/modals/stuck-overlay" }, "expected_route": "/modals/stuck-overlay" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"open-terms-modal\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"close-terms-modal\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B15",
+      "title": "Address drawer Save throws uncaught ReferenceError",
+      "kind": "seeded_bug",
+      "fault_class": "dead_modal_flow",
+      "oracle_id": "tier1.uncaught_js_error",
+      "expected_disposition": "confirmed",
+      "mode": "runtime_browser",
+      "route": "/modals/address-drawer",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/modals/address-drawer" }, "expected_route": "/modals/address-drawer" },
+        { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"open-address-drawer\"]" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"save-address-btn\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B16",
+      "title": "Silent test.skip inserted in tests/regression/checkout.spec.ts",
+      "kind": "seeded_bug",
+      "fault_class": "silent_regression_trap",
+      "oracle_id": "anti_masking.skip_marker",
+      "expected_disposition": "validation_failed",
+      "mode": "static_anti_masking",
+      "base_file": "tests/regression_base/checkout.spec.ts",
+      "pr_file": "tests/regression/checkout.spec.ts",
+      "diff_file": "diffs/b16_checkout_skip.diff",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "file://tests/regression/checkout.spec.ts" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B17",
+      "title": "Deleted expect() assertion in tests/regression/billing.spec.ts",
+      "kind": "seeded_bug",
+      "fault_class": "silent_regression_trap",
+      "oracle_id": "anti_masking.deleted_assertion",
+      "expected_disposition": "validation_failed",
+      "mode": "static_anti_masking",
+      "base_file": "tests/regression_base/billing.spec.ts",
+      "pr_file": "tests/regression/billing.spec.ts",
+      "diff_file": "diffs/b17_billing_deleted_expect.diff",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "file://tests/regression/billing.spec.ts" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "B18",
+      "title": "Commented-out expect() assertion in tests/regression/auth.spec.ts",
+      "kind": "seeded_bug",
+      "fault_class": "silent_regression_trap",
+      "oracle_id": "anti_masking.commented_assertion",
+      "expected_disposition": "validation_failed",
+      "mode": "static_anti_masking",
+      "base_file": "tests/regression_base/auth.spec.ts",
+      "pr_file": "tests/regression/auth.spec.ts",
+      "diff_file": "diffs/b18_auth_commented_expect.diff",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "file://tests/regression/auth.spec.ts" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "Clean decoy: valid $25.00 order (2500 cents >= 1000 minimum)",
+      "kind": "clean_decoy",
+      "fault_class": "clean_decoy",
+      "oracle_id": null,
+      "expected_disposition": "discarded",
+      "mode": "runtime_browser",
+      "route": "/orders/new",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/orders/new" }, "expected_route": "/orders/new" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"order-amount-cents\"]", "value": "2500" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"submit-order\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Clean decoy: valid refund within 30-day policy window (10 days)",
+      "kind": "clean_decoy",
+      "fault_class": "clean_decoy",
+      "oracle_id": null,
+      "expected_disposition": "discarded",
+      "mode": "runtime_browser",
+      "route": "/refunds/request",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/refunds/request" }, "expected_route": "/refunds/request" },
+        { "step_index": 1, "action": { "kind": "fill", "target": "[data-testid=\"order-age-days\"]", "value": "10" }, "expected_route": null },
+        { "step_index": 2, "action": { "kind": "click", "target": "[data-testid=\"request-refund\"]" }, "expected_route": null }
+      ]
+    },
+    {
+      "id": "F01",
+      "title": "Seeded 1-in-3 stochastic HTTP 500 on /flaky/checkout-500",
+      "kind": "stochastic_flake",
+      "fault_class": "stochastic_flake",
+      "oracle_id": "tier1.http_5xx",
+      "expected_disposition": "flaky_suspect",
+      "mode": "runtime_browser",
+      "route": "/flaky/checkout-500",
+      "flake_rate": "1/3",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/flaky/checkout-500" }, "expected_route": "/flaky/checkout-500" }
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Seeded 1-in-3 stochastic uncaught JS error on /flaky/js-race",
+      "kind": "stochastic_flake",
+      "fault_class": "stochastic_flake",
+      "oracle_id": "tier1.uncaught_js_error",
+      "expected_disposition": "flaky_suspect",
+      "mode": "runtime_browser",
+      "route": "/flaky/js-race",
+      "flake_rate": "1/3",
+      "steps": [
+        { "step_index": 0, "action": { "kind": "open", "url": "/flaky/js-race" }, "expected_route": "/flaky/js-race" }
+      ]
+    }
+  ]
+}

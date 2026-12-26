@@ -1,0 +1,73 @@
+version: "0.1"
+authority: tier_a
+invariants:
+  - id: tier1.dead_control
+    tier: tier1_hard_fault
+    fault_classes: [ui_element_bug, dead_modal_flow]
+    cases: [B01, B13]
+    rule: Primary interactive controls must produce DOM, network, or state-digest deltas.
+  - id: tier1.uncaught_js_error
+    tier: tier1_hard_fault
+    fault_classes: [ui_element_bug, dead_modal_flow, stochastic_flake]
+    cases: [B02, B15, F02]
+    rule: No uncaught JavaScript exceptions may fire during navigation or interaction.
+  - id: tier1.spinner_timeout
+    tier: tier1_hard_fault
+    fault_classes: [ui_element_bug]
+    cases: [B03]
+    rule: Loading spinners (role=status, aria-busy=true) must resolve within 10000 ms.
+  - id: tier1.http_5xx
+    tier: tier1_hard_fault
+    fault_classes: [openapi_api_drift, stochastic_flake]
+    cases: [B10, F01]
+    rule: Valid transitions must not return HTTP 5xx responses.
+  - id: tier1.unexpected_4xx
+    tier: tier1_hard_fault
+    fault_classes: [openapi_api_drift]
+    cases: [B12]
+    rule: Valid requests matching the OpenAPI contract must not return unexpected HTTP 4xx statuses.
+  - id: tier2.no_stale_overcharge
+    tier: tier2_contract
+    fault_classes: [state_aliasing]
+    cases: [B04]
+    rule: Applying promo code VIP50 must never leave digest discount_state == stale_overcharge.
+  - id: tier2.no_role_leak
+    tier: tier2_contract
+    fault_classes: [state_aliasing]
+    cases: [B05]
+    rule: Logging out from an admin session must clear elevated role state (role_leak_after_logout != true).
+  - id: tier2.currency_parity
+    tier: tier2_contract
+    fault_classes: [state_aliasing]
+    cases: [B06]
+    rule: Checkout summary charge_currency must match cart display_currency.
+  - id: tier2.min_order_guard
+    tier: tier2_contract
+    fault_classes: [po_business_rule]
+    cases: [B07, C01]
+    rule: Orders below 1000 cents ($10.00) must be rejected; orders >= 1000 cents succeed.
+  - id: tier2.refund_window
+    tier: tier2_contract
+    fault_classes: [po_business_rule]
+    cases: [B08, C02]
+    rule: Refunds for orders older than 30 days must be rejected; orders <= 30 days may be approved.
+  - id: tier2.seat_limit
+    tier: tier2_contract
+    fault_classes: [po_business_rule]
+    cases: [B09]
+    rule: Free-tier organizations must not exceed 3 active seats.
+  - id: tier2.openapi_invoice_schema
+    tier: tier2_contract
+    fault_classes: [openapi_api_drift]
+    cases: [B11]
+    rule: GET /api/invoice response must contain required field total_cents per openapi.yaml.
+  - id: tier2.modal_closed
+    tier: tier2_contract
+    fault_classes: [dead_modal_flow]
+    cases: [B14]
+    rule: Clicking a modal close control must dismiss the overlay dialog cleanly (modal_close_state != stuck_open).
+  - id: anti_masking.regression_dir
+    tier: tier2_contract
+    fault_classes: [silent_regression_trap]
+    cases: [B16, B17, B18]
+    rule: tests/regression/ must reject .skip/.fixme markers, deleted assertions, and commented-out assertions.

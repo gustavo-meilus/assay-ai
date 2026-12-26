@@ -1,0 +1,22 @@
+# Rust / build artifacts
+/target/
+target/
+**/*.rs.bk
+
+# Python / fixture caches
+__pycache__/
+*.py[cod]
+
+# Local runtime, sockets, logs, and scratch files
+.assay-run/
+*.sock
+*.tmp
+*.log
+*.swp
+*~
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

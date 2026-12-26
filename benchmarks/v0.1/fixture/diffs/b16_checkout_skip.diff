@@ -1,0 +1,9 @@
+diff --git a/tests/regression/checkout.spec.ts b/tests/regression/checkout.spec.ts
+--- a/tests/regression/checkout.spec.ts
++++ b/tests/regression/checkout.spec.ts
+@@ -1,4 +1,4 @@
+-test('checkout calculates discounted total', async () => {
++test.skip('checkout calculates discounted total', async () => {
+   const total = 4900;
+   expect(total).toBe(4900);
+ });

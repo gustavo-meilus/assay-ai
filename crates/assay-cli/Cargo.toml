@@ -1,0 +1,43 @@
+[package]
+name = "assay-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Thin CLI boundary, CDP browser daemon, and skills installer for assay."
+
+[lib]
+name = "assay_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "assay"
+path = "src/main.rs"
+
+[dependencies]
+assay-core = { path = "../assay-core" }
+chromiumoxide = "0.9"
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+thiserror = "2"
+tree-sitter = "0.25"
+tree-sitter-typescript = "0.23"
+tokio = { version = "1", features = [
+    "io-util",
+    "macros",
+    "net",
+    "process",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+    "time",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

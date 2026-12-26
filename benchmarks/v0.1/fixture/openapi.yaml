@@ -1,0 +1,145 @@
+openapi: 3.1.0
+info:
+  title: assay v0.1 Seeded-Bug Benchmark Fixture API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Server liveness probe
+      responses:
+        "200":
+          description: Healthy
+  /reset:
+    get:
+      summary: Reset in-memory app state (preserves flake counters unless reset_flakes=1)
+      responses:
+        "200":
+          description: Reset complete
+    post:
+      summary: Reset in-memory app state
+      responses:
+        "200":
+          description: Reset complete
+  /api/checkout:
+    post:
+      summary: Submit checkout payment (B10 returns HTTP 500)
+      responses:
+        "200":
+          description: Payment succeeded
+  /api/checkout/summary:
+    get:
+      summary: Compute checkout summary (B06 returns USD charge for EUR display)
+      parameters:
+        - name: currency
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Summary returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutSummary"
+  /api/invoice:
+    get:
+      summary: Fetch latest invoice (B11 omits required total_cents field)
+      responses:
+        "200":
+          description: Invoice payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+  /api/coupon:
+    post:
+      summary: Validate coupon code (B12 unexpectedly returns HTTP 422)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code:
+                  type: string
+      responses:
+        "200":
+          description: Coupon validation result
+  /api/orders:
+    post:
+      summary: Create order (PO rule requires amount_cents >= 1000; B07 accepts 500)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount_cents]
+              properties:
+                amount_cents:
+                  type: integer
+                  minimum: 1000
+      responses:
+        "200":
+          description: Order accepted
+  /api/refunds:
+    post:
+      summary: Request refund (PO rule requires age_days <= 30; B08 approves 45)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id, age_days]
+              properties:
+                order_id:
+                  type: string
+                age_days:
+                  type: integer
+                  maximum: 30
+      responses:
+        "200":
+          description: Refund decision
+  /api/seats:
+    post:
+      summary: Add workspace seat (PO rule caps free plan at 3; B09 permits 4)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+      responses:
+        "200":
+          description: Seat update result
+components:
+  schemas:
+    CheckoutSummary:
+      type: object
+      required: [display_currency, charge_currency, total_cents]
+      properties:
+        display_currency:
+          type: string
+        charge_currency:
+          type: string
+        total_cents:
+          type: integer
+    Invoice:
+      type: object
+      required: [invoice_id, currency, status, total_cents]
+      properties:
+        invoice_id:
+          type: string
+        currency:
+          type: string
+        status:
+          type: string
+        total_cents:
+          type: integer

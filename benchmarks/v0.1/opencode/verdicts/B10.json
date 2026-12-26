@@ -1,0 +1,38 @@
+{
+  "lead_id": "B10",
+  "run_id": "run-local",
+  "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
+  "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+  "original_steps": 2,
+  "shrunk_steps_count": 2,
+  "probes_used": 2,
+  "counterfactual_regressed_on_pr": null,
+  "disposition": {
+    "disposition": "confirmed",
+    "lead_id": "B10",
+    "oracle_id": "tier1.http_5xx",
+    "shrunk_steps": [
+      {
+        "step_index": 0,
+        "action": {
+          "kind": "open",
+          "url": "/checkout/submit"
+        },
+        "expected_route": "/checkout/submit"
+      },
+      {
+        "step_index": 1,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"pay-now\"]"
+        },
+        "expected_route": null
+      }
+    ],
+    "replays_failed": 3,
+    "replays_total": 3,
+    "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
+    "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+    "ledger_seq": 0
+  }
+}

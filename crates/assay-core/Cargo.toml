@@ -1,0 +1,16 @@
+[package]
+name = "assay-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure, zero-I/O Grey-Box Neuro-Symbolic QA kernel for assay."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+
+[lints]
+workspace = true

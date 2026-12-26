@@ -1,0 +1,35 @@
+schema: qa-exploratory
+sandbox:
+  baseUrl: http://127.0.0.1:4173
+  resetCommand: python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4173/reset', timeout=3).read()"
+  healthUrl: http://127.0.0.1:4173/health
+  resetTimeoutMs: 5000
+  egressBlockPatterns:
+    - "https://api.stripe.com/*"
+    - "https://api.sendgrid.com/*"
+    - "https://www.google-analytics.com/*"
+impact:
+  routeGlobs:
+    - pattern: "server.py"
+      routes:
+        - /shop
+        - /auth/account
+        - /cart/currency
+        - /orders/new
+        - /refunds/request
+        - /settings/seats
+        - /checkout/submit
+        - /billing/invoice
+        - /checkout/coupon
+      tests:
+        - tests/regression/checkout.spec.ts
+        - tests/regression/billing.spec.ts
+        - tests/regression/auth.spec.ts
+    - pattern: "openapi.yaml"
+      routes:
+        - /billing/invoice
+        - /checkout/submit
+        - /checkout/coupon
+      tests:
+        - tests/regression/billing.spec.ts
+        - tests/regression/checkout.spec.ts

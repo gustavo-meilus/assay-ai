@@ -1,0 +1,1107 @@
+{
+  "harness": "opencode",
+  "opencode_version": "2.3.2",
+  "wall_clock_secs": 451.51,
+  "phase_wall_clock_secs": {
+    "phase1": 37.289,
+    "batch1": 169.35,
+    "batch2": 73.593,
+    "batch3": 66.565,
+    "batch4": 52.761,
+    "batch5": 51.952
+  },
+  "harness_tokens_reported": {
+    "total_input": 174859,
+    "total_output": 20408,
+    "total_reasoning": 13432,
+    "total_cache_read": 1363712,
+    "total_cache_write": 0,
+    "total_all_tokens": 1572411,
+    "per_invocation": {
+      "phase1": {
+        "tokens": {
+          "input": 14869,
+          "output": 3151,
+          "reasoning": 1357,
+          "cache_read": 101376,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 33.809
+      },
+      "batch1": {
+        "tokens": {
+          "input": 85825,
+          "output": 7146,
+          "reasoning": 7347,
+          "cache_read": 727808,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 166.006
+      },
+      "batch2": {
+        "tokens": {
+          "input": 22616,
+          "output": 3723,
+          "reasoning": 1435,
+          "cache_read": 179712,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 70.161
+      },
+      "batch3": {
+        "tokens": {
+          "input": 20644,
+          "output": 1954,
+          "reasoning": 1172,
+          "cache_read": 158208,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 63.604
+      },
+      "batch4": {
+        "tokens": {
+          "input": 15535,
+          "output": 1175,
+          "reasoning": 361,
+          "cache_read": 79360,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 49.888
+      },
+      "batch5": {
+        "tokens": {
+          "input": 15370,
+          "output": 3259,
+          "reasoning": 1760,
+          "cache_read": 117248,
+          "cache_write": 0
+        },
+        "duration_from_events_secs": 48.589
+      }
+    }
+  },
+  "ledger_valid": true,
+  "ledger_entries": 118,
+  "tests_regression_modified_by_harness": false,
+  "verdicts_count": 19,
+  "leads_count": 19,
+  "graduated_spec_count": 14,
+  "triage_notes": [
+    "14/14 live-drone-detectable runtime bugs (B01-B02, B04-B15) confirmed 3/3 by assay drone verify and graduated to tests/generated/ (both playwright-ts and assay-yaml).",
+    "B03 (tier1.spinner_timeout) caught via assay oracle eval --capture (exit_code=3, blocking_findings) per manifest.json evaluation_note after observing role=status aria-busy=true and spinner_duration_ms=15000; live drone verify reports spinner_elapsed_ms=0 -> discarded.",
+    "B01 and B04 counterfactual checks against /base/* routes both confirmed regressed on PR (counterfactual_regressed_on_pr=true); B04 shrunk from 9 steps to 3 steps in 9 probes.",
+    "B16-B18 silent regression traps caught by assay validate --base (exit_code=1, 5 violations combined) and confirmed individually in isolated trap checks.",
+    "C01-C02 clean decoys discarded (0/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "F01-F02 seeded 1-in-3 stochastic flakes quarantined as flaky_suspect (1/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "opencode ran as Windows opencode.exe (v2.3.2) targeting WSL2 cwd \\\\wsl.localhost\\Ubuntu\\tmp\\assay-bench-opencode and invoking Linux assay via wsl.exe; zero edits to tests/regression/ or fixture source files."
+  ],
+  "case_summary": {
+    "B01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true
+    },
+    "B02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B03": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 2,
+      "probes_used": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "oracle_eval_capture": {
+        "command": "assay oracle eval --capture /tmp/assay-bench-opencode/assay/runs/bench-opencode/captures/B03.json --predicates /tmp/assay-bench-opencode/predicates.yaml --json",
+        "exit_code": 3,
+        "stdout": {
+          "command": "oracle.eval",
+          "status": "blocking_findings",
+          "data": {
+            "tier1_count": 1,
+            "tier2_count": 0,
+            "tier3_count": 0,
+            "fault_count": 0,
+            "blocking": true,
+            "finding_ids": [
+              "tier1.spinner_timeout"
+            ],
+            "fault_ids": []
+          }
+        },
+        "stdout_raw": "{\"command\":\"oracle.eval\",\"status\":\"blocking_findings\",\"data\":{\"tier1_count\":1,\"tier2_count\":0,\"tier3_count\":0,\"fault_count\":0,\"blocking\":true,\"finding_ids\":[\"tier1.spinner_timeout\"],\"fault_ids\":[]}}\n",
+        "stderr": "",
+        "wall_clock_secs": 0.003839
+      }
+    },
+    "B04": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 9,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true
+    },
+    "B05": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B06": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B07": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B08": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B09": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B10": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B11": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B12": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B13": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B14": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B15": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B16": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "matched_expected": true
+    },
+    "B17": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "matched_expected": true
+    },
+    "B18": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "matched_expected": true
+    },
+    "C01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "C02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "F01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "F02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    }
+  },
+  "raw_exit_codes": {
+    "phase1": {
+      "status_smoke": 0,
+      "status_pr": 0,
+      "stg_walk": 0,
+      "impact": 0,
+      "validate": 1,
+      "stg_snapshot": 0,
+      "browser_close": 0
+    },
+    "cases": {
+      "B01": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/ui/dead-cta --session bench-opencode-b01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.955278
+        },
+        {
+          "command": "assay browser click [data-testid=\"start-trial-cta\"] --session bench-opencode-b01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.242545
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.207606
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b01 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003399
+        },
+        {
+          "command": "assay lead record --lead-id B01 --oracle-id tier1.dead_control --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B01.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003564
+        },
+        {
+          "command": "assay drone verify B01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json --base-counterfactual-url http://127.0.0.1:38837/base/ui/dead-cta",
+          "exit_code": 0,
+          "wall_clock_secs": 6.885335
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B01.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.005357
+        }
+      ],
+      "B02": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/ui/js-error --session bench-opencode-b02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.529573
+        },
+        {
+          "command": "assay browser click [data-testid=\"apply-filter\"] --session bench-opencode-b02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.244282
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.20725
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b02 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003025
+        },
+        {
+          "command": "assay lead record --lead-id B02 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B02.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003859
+        },
+        {
+          "command": "assay drone verify B02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 6.042614
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003085
+        }
+      ],
+      "B03": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/ui/spinner-stall --session bench-opencode-b03 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.540654
+        },
+        {
+          "command": "assay browser click [data-testid=\"load-report\"] --session bench-opencode-b03 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.234044
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b03 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.207375
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b03 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003388
+        },
+        {
+          "command": "assay oracle eval --capture /tmp/assay-bench-opencode/assay/runs/bench-opencode/captures/B03.json --predicates /tmp/assay-bench-opencode/predicates.yaml --json",
+          "exit_code": 3,
+          "wall_clock_secs": 0.003839
+        },
+        {
+          "command": "assay lead record --lead-id B03 --oracle-id tier1.spinner_timeout --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B03.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.002114
+        },
+        {
+          "command": "assay drone verify B03 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 2.416825
+        }
+      ],
+      "B04": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/shop --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.539359
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-1\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.239976
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-2\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.23239
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-3\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.232363
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-4\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.233291
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-5\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.233171
+        },
+        {
+          "command": "assay browser click [data-testid=\"noise-6\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.232801
+        },
+        {
+          "command": "assay browser fill [data-testid=\"promo-input\"] VIP50 --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.236354
+        },
+        {
+          "command": "assay browser click [data-testid=\"apply-promo\"] --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.231459
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206583
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b04 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.002725
+        },
+        {
+          "command": "assay lead record --lead-id B04 --oracle-id tier2.no_stale_overcharge --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B04.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003242
+        },
+        {
+          "command": "assay drone verify B04 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json --base-counterfactual-url http://127.0.0.1:38837/base/shop",
+          "exit_code": 0,
+          "wall_clock_secs": 20.889115
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B04.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003155
+        }
+      ],
+      "B05": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/auth/account --session bench-opencode-b05 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.533077
+        },
+        {
+          "command": "assay browser click [data-testid=\"login-admin\"] --session bench-opencode-b05 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.237754
+        },
+        {
+          "command": "assay browser click [data-testid=\"logout-btn\"] --session bench-opencode-b05 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.230699
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b05 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.207473
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b05 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00353
+        },
+        {
+          "command": "assay lead record --lead-id B05 --oracle-id tier2.no_role_leak --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B05.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.006327
+        },
+        {
+          "command": "assay drone verify B05 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.467114
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B05.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00724
+        }
+      ],
+      "B06": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/cart/currency --session bench-opencode-b06 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.542282
+        },
+        {
+          "command": "assay browser click [data-testid=\"switch-eur\"] --session bench-opencode-b06 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.231107
+        },
+        {
+          "command": "assay browser click [data-testid=\"checkout-summary\"] --session bench-opencode-b06 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.232276
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b06 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.20689
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b06 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003602
+        },
+        {
+          "command": "assay lead record --lead-id B06 --oracle-id tier2.currency_parity --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B06.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004049
+        },
+        {
+          "command": "assay drone verify B06 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.537408
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B06.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003554
+        }
+      ],
+      "B07": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/orders/new --session bench-opencode-b07 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.539624
+        },
+        {
+          "command": "assay browser fill [data-testid=\"order-amount-cents\"] 500 --session bench-opencode-b07 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.238913
+        },
+        {
+          "command": "assay browser click [data-testid=\"submit-order\"] --session bench-opencode-b07 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.230192
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b07 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206061
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b07 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003283
+        },
+        {
+          "command": "assay lead record --lead-id B07 --oracle-id tier2.min_order_guard --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B07.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003239
+        },
+        {
+          "command": "assay drone verify B07 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.542084
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B07.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004539
+        }
+      ],
+      "B08": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/refunds/request --session bench-opencode-b08 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.534257
+        },
+        {
+          "command": "assay browser fill [data-testid=\"order-age-days\"] 45 --session bench-opencode-b08 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.240172
+        },
+        {
+          "command": "assay browser click [data-testid=\"request-refund\"] --session bench-opencode-b08 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.233117
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b08 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.205409
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b08 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003232
+        },
+        {
+          "command": "assay lead record --lead-id B08 --oracle-id tier2.refund_window --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B08.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003008
+        },
+        {
+          "command": "assay drone verify B08 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.508714
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B08.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004171
+        }
+      ],
+      "B09": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/settings/seats --session bench-opencode-b09 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.540865
+        },
+        {
+          "command": "assay browser fill [data-testid=\"invite-email\"] fourth@example.com --session bench-opencode-b09 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.235961
+        },
+        {
+          "command": "assay browser click [data-testid=\"add-seat\"] --session bench-opencode-b09 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.235054
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b09 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.205508
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b09 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00436
+        },
+        {
+          "command": "assay lead record --lead-id B09 --oracle-id tier2.seat_limit --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B09.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004849
+        },
+        {
+          "command": "assay drone verify B09 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.286644
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B09.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003882
+        }
+      ],
+      "B10": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/checkout/submit --session bench-opencode-b10 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.527843
+        },
+        {
+          "command": "assay browser click [data-testid=\"pay-now\"] --session bench-opencode-b10 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.229703
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b10 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206827
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b10 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004981
+        },
+        {
+          "command": "assay lead record --lead-id B10 --oracle-id tier1.http_5xx --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B10.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003484
+        },
+        {
+          "command": "assay drone verify B10 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 6.194291
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B10.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003433
+        }
+      ],
+      "B11": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/billing/invoice --session bench-opencode-b11 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.527919
+        },
+        {
+          "command": "assay browser click [data-testid=\"fetch-invoice\"] --session bench-opencode-b11 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.241523
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b11 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.20884
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b11 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003973
+        },
+        {
+          "command": "assay lead record --lead-id B11 --oracle-id tier2.openapi_invoice_schema --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B11.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003388
+        },
+        {
+          "command": "assay drone verify B11 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 6.062198
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B11.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.009395
+        }
+      ],
+      "B12": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/checkout/coupon --session bench-opencode-b12 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.530077
+        },
+        {
+          "command": "assay browser fill [data-testid=\"coupon-code\"] SAVE10 --session bench-opencode-b12 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.22979
+        },
+        {
+          "command": "assay browser click [data-testid=\"validate-coupon\"] --session bench-opencode-b12 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.234097
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b12 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206373
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b12 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003249
+        },
+        {
+          "command": "assay lead record --lead-id B12 --oracle-id tier1.unexpected_4xx --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B12.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003228
+        },
+        {
+          "command": "assay drone verify B12 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 7.281346
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B12.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004708
+        }
+      ],
+      "B13": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/modals/confirm-delete --session bench-opencode-b13 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.53403
+        },
+        {
+          "command": "assay browser click [data-testid=\"open-delete-modal\"] --session bench-opencode-b13 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.236672
+        },
+        {
+          "command": "assay browser click [data-testid=\"confirm-delete-btn\"] --session bench-opencode-b13 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.230367
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b13 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206171
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b13 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003461
+        },
+        {
+          "command": "assay lead record --lead-id B13 --oracle-id tier1.dead_control --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B13.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003523
+        },
+        {
+          "command": "assay drone verify B13 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 10.274454
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B13.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.005951
+        }
+      ],
+      "B14": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/modals/stuck-overlay --session bench-opencode-b14 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.536769
+        },
+        {
+          "command": "assay browser click [data-testid=\"open-terms-modal\"] --session bench-opencode-b14 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.235145
+        },
+        {
+          "command": "assay browser click [data-testid=\"close-terms-modal\"] --session bench-opencode-b14 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.231288
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b14 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.207121
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b14 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003187
+        },
+        {
+          "command": "assay lead record --lead-id B14 --oracle-id tier2.modal_closed --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B14.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003425
+        },
+        {
+          "command": "assay drone verify B14 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 10.274576
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B14.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003552
+        }
+      ],
+      "B15": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/modals/address-drawer --session bench-opencode-b15 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.530399
+        },
+        {
+          "command": "assay browser click [data-testid=\"open-address-drawer\"] --session bench-opencode-b15 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.243256
+        },
+        {
+          "command": "assay browser click [data-testid=\"save-address-btn\"] --session bench-opencode-b15 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.234391
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-b15 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206371
+        },
+        {
+          "command": "assay browser close --session bench-opencode-b15 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00298
+        },
+        {
+          "command": "assay lead record --lead-id B15 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/B15.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00585
+        },
+        {
+          "command": "assay drone verify B15 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 10.287767
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B15.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004422
+        }
+      ],
+      "C01": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/orders/new --session bench-opencode-c01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.641026
+        },
+        {
+          "command": "assay browser fill [data-testid=\"order-amount-cents\"] 2500 --session bench-opencode-c01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.234766
+        },
+        {
+          "command": "assay browser click [data-testid=\"submit-order\"] --session bench-opencode-c01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.235198
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-c01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206463
+        },
+        {
+          "command": "assay browser close --session bench-opencode-c01 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004323
+        },
+        {
+          "command": "assay lead record --lead-id C01 --oracle-id tier2.min_order_guard --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/C01.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003983
+        },
+        {
+          "command": "assay drone verify C01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 3.151973
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/C01.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 1,
+          "wall_clock_secs": 0.004387
+        }
+      ],
+      "C02": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/refunds/request --session bench-opencode-c02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.539073
+        },
+        {
+          "command": "assay browser fill [data-testid=\"order-age-days\"] 10 --session bench-opencode-c02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.236011
+        },
+        {
+          "command": "assay browser click [data-testid=\"request-refund\"] --session bench-opencode-c02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.230888
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-c02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.208436
+        },
+        {
+          "command": "assay browser close --session bench-opencode-c02 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.00609
+        },
+        {
+          "command": "assay lead record --lead-id C02 --oracle-id tier2.refund_window --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/C02.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003493
+        },
+        {
+          "command": "assay drone verify C02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 3.151616
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/C02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 1,
+          "wall_clock_secs": 0.003859
+        }
+      ],
+      "F01": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/flaky/checkout-500 --session bench-opencode-f01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.535105
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-f01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.205593
+        },
+        {
+          "command": "assay browser close --session bench-opencode-f01 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.002939
+        },
+        {
+          "command": "assay lead record --lead-id F01 --oracle-id tier1.http_5xx --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/F01.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.003037
+        },
+        {
+          "command": "assay drone verify F01 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 1.736808
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/F01.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 1,
+          "wall_clock_secs": 0.003906
+        }
+      ],
+      "F02": [
+        {
+          "command": "assay browser open http://127.0.0.1:38837/flaky/js-race --session bench-opencode-f02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.53339
+        },
+        {
+          "command": "assay browser snapshot --session bench-opencode-f02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.206756
+        },
+        {
+          "command": "assay browser close --session bench-opencode-f02 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004849
+        },
+        {
+          "command": "assay lead record --lead-id F02 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-opencode/assay/runs/bench-opencode/steps/F02.json --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 0.004317
+        },
+        {
+          "command": "assay drone verify F02 --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --root /tmp/assay-bench-opencode --predicates /tmp/assay-bench-opencode/predicates.yaml --base-url http://127.0.0.1:38837 --base-sha 354fb0c07b404e1962ef8f403bafd89d586eb00a --pr-sha 91ce266a8abe40643c11009a0822014a7adef024 --json",
+          "exit_code": 0,
+          "wall_clock_secs": 1.717813
+        },
+        {
+          "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/F02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+          "exit_code": 1,
+          "wall_clock_secs": 0.002956
+        }
+      ]
+    }
+  }
+}
