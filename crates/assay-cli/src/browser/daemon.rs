@@ -35,6 +35,7 @@ use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 use tokio::time::sleep;
 
 use crate::browser::actionability::{ActionabilityConfig, wait_until_actionable};
+use crate::browser::spinner::{SpinnerConfig, SpinnerTracker};
 use crate::endpoint::{resolve_linux_socket_path, verify_bearer_token};
 use crate::sandbox::runner::DEFAULT_EGRESS_BLOCK_PATTERNS;
 
@@ -355,6 +356,7 @@ pub async fn run_daemon(options: DaemonOptions) -> Result<(), BrowserError> {
     let mut state = DaemonState {
         page,
         telemetry,
+        spinner_tracker: SpinnerTracker::default(),
         run_dir: options.run_dir.clone(),
         snap_seq: 0,
         last_refs: BTreeMap::new(),
@@ -426,6 +428,7 @@ impl TelemetryBuffer {
 struct DaemonState {
     page: Page,
     telemetry: Arc<Mutex<TelemetryBuffer>>,
+    spinner_tracker: SpinnerTracker,
     run_dir: PathBuf,
     snap_seq: u64,
     last_refs: BTreeMap<String, String>,
@@ -661,6 +664,7 @@ async fn reset_page_state(state: &mut DaemonState) -> Result<(), BrowserError> {
     if let Ok(mut buf) = state.telemetry.lock() {
         buf.reset();
     }
+    state.spinner_tracker.reset();
     state.last_refs.clear();
     state.last_digest.clear();
     Ok(())
@@ -678,6 +682,7 @@ async fn execute_request(
 
     match req {
         IpcRequest::Open { url, .. } => {
+            state.spinner_tracker.reset();
             state
                 .page
                 .goto(url)
@@ -790,6 +795,10 @@ async fn capture_snapshot(
     prev_refs: &BTreeMap<String, String>,
     prev_digest: &BTreeMap<String, String>,
 ) -> Result<IpcActionPayload, BrowserError> {
+    let spinner_elapsed_ms = state
+        .spinner_tracker
+        .measure_page(&state.page, SpinnerConfig::default())
+        .await?;
     let extracted: DomExtraction = extract_ax_and_digest(&state.page).await?;
     let raw_affordances: Vec<RawAffordance> = extracted
         .refs
@@ -844,7 +853,7 @@ async fn capture_snapshot(
         dom_changed: new_refs != *prev_refs,
         network_changed: net_changed,
         digest_changed: node.digest != *prev_digest,
-        spinner_elapsed_ms: 0,
+        spinner_elapsed_ms,
     };
 
     state.last_refs = new_refs;

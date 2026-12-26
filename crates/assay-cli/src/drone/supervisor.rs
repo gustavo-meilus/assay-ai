@@ -36,6 +36,8 @@ pub struct VerdictRecord {
     pub original_steps: usize,
     pub shrunk_steps_count: usize,
     pub probes_used: usize,
+    #[serde(default)]
+    pub spinner_elapsed_ms: u64,
     pub counterfactual_regressed_on_pr: Option<bool>,
     pub disposition: DroneDisposition,
 }
@@ -50,6 +52,7 @@ pub struct DroneVerifySummary {
     pub original_steps: usize,
     pub shrunk_steps: usize,
     pub probes_used: usize,
+    pub spinner_elapsed_ms: u64,
     pub verdict_path: String,
     pub ledger_valid: bool,
     pub counterfactual_regressed_on_pr: Option<bool>,
@@ -180,7 +183,7 @@ pub async fn run_drone_worker(args: &DroneVerifyArgs) -> Result<DroneVerifySumma
     let pid = std::process::id();
     let slug = sanitize_session_slug(&lead.lead_id);
 
-    let outcomes = run_three_replays(
+    let (outcomes, max_spinner_ms) = run_three_replays(
         &slug,
         pid,
         &args.run_dir,
@@ -235,6 +238,7 @@ pub async fn run_drone_worker(args: &DroneVerifyArgs) -> Result<DroneVerifySumma
         original_steps: lead.steps.len(),
         shrunk_steps_count: shrunk_len,
         probes_used,
+        spinner_elapsed_ms: max_spinner_ms,
         counterfactual_regressed_on_pr: counterfactual,
         disposition,
     };
@@ -257,6 +261,7 @@ pub async fn run_drone_worker(args: &DroneVerifyArgs) -> Result<DroneVerifySumma
         original_steps: verdict_record.original_steps,
         shrunk_steps: shrunk_len,
         probes_used,
+        spinner_elapsed_ms: max_spinner_ms,
         verdict_path: rel_verdict_path,
         ledger_valid: true,
         counterfactual_regressed_on_pr: counterfactual,
@@ -273,16 +278,17 @@ async fn run_three_replays(
     identity: &RunIdentity,
     raw_rules: &[serde_json::Value],
     ledger: &LedgerStore,
-) -> Result<[ReplayOutcome; 3], DroneError> {
+) -> Result<([ReplayOutcome; 3], u64), DroneError> {
     let mut outcomes = [
         ReplayOutcome::Passed,
         ReplayOutcome::Passed,
         ReplayOutcome::Passed,
     ];
+    let mut max_spinner_ms = 0u64;
     for (idx, slot) in outcomes.iter_mut().enumerate() {
         run_sandbox_reset(sandbox).await?;
         let session = format!("drone-{slug}-r{idx}-{pid}");
-        let outcome = replay_in_fresh_session(
+        let (outcome, attempt_spinner_ms) = replay_in_fresh_session(
             &session,
             run_dir,
             sandbox,
@@ -292,15 +298,21 @@ async fn run_three_replays(
             raw_rules,
         )
         .await;
+        max_spinner_ms = max_spinner_ms.max(attempt_spinner_ms);
+        let detail = if attempt_spinner_ms > 0 {
+            format!("attempt={} outcome={outcome:?} spinner_elapsed_ms={attempt_spinner_ms}", idx + 1)
+        } else {
+            format!("attempt={} outcome={outcome:?}", idx + 1)
+        };
         ledger.append_event(
             "drone_replay",
             None,
             Some(format!("leads/{}.json", lead.lead_id)),
-            format!("attempt={} outcome={outcome:?}", idx + 1),
+            detail,
         )?;
         *slot = outcome;
     }
-    Ok(outcomes)
+    Ok((outcomes, max_spinner_ms))
 }
 
 async fn shrink_confirmed_path(
@@ -321,7 +333,7 @@ async fn shrink_confirmed_path(
             &sandbox.egress_block_patterns,
         )
         .await;
-        let outcome = replay_steps_on_session(
+        let (outcome, _) = replay_steps_on_session(
             session,
             run_dir,
             &sandbox.base_url,
@@ -364,7 +376,7 @@ async fn run_counterfactual_if_requested(
     let cf_url = base_cf_url?;
     let _ = run_sandbox_reset(sandbox).await;
     let cf_steps = rewrite_open_url(best_steps, cf_url);
-    let outcome = replay_in_fresh_session(
+    let (outcome, _) = replay_in_fresh_session(
         session,
         run_dir,
         sandbox,
@@ -385,8 +397,8 @@ async fn replay_in_fresh_session(
     target_oracle: &str,
     identity: &RunIdentity,
     raw_rules: &[serde_json::Value],
-) -> ReplayOutcome {
-    let outcome = replay_steps_on_session(
+) -> (ReplayOutcome, u64) {
+    let result = replay_steps_on_session(
         session,
         run_dir,
         &sandbox.base_url,
@@ -404,7 +416,7 @@ async fn replay_in_fresh_session(
         &sandbox.egress_block_patterns,
     )
     .await;
-    outcome
+    result
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -417,10 +429,11 @@ async fn replay_steps_on_session(
     target_oracle: &str,
     identity: &RunIdentity,
     raw_rules: &[serde_json::Value],
-) -> ReplayOutcome {
+) -> (ReplayOutcome, u64) {
     let oracle_ctx = OracleCtx::new(identity);
     let clean_base = base_url.trim_end_matches('/');
     let mut first_other_failure: Option<String> = None;
+    let mut max_spinner_ms = 0u64;
 
     for step in steps {
         let req = step_to_ipc(&step.action, clean_base);
@@ -428,9 +441,10 @@ async fn replay_steps_on_session(
             payload: Some(payload),
         }) = send_or_spawn_daemon(session, run_dir, &req, block_urls).await
         else {
-            return ReplayOutcome::Passed;
+            return (ReplayOutcome::Passed, max_spinner_ms);
         };
 
+        max_spinner_ms = max_spinner_ms.max(payload.telemetry.spinner_elapsed_ms);
         let capture = build_step_capture(step, *payload);
         let eval = evaluate_with_isolation(&oracle_ctx, &capture, raw_rules, &[]);
         for finding in eval.findings {
@@ -438,9 +452,12 @@ async fn replay_steps_on_session(
                 continue;
             }
             if finding.oracle_id == target_oracle {
-                return ReplayOutcome::Failed {
-                    oracle_id: finding.oracle_id,
-                };
+                return (
+                    ReplayOutcome::Failed {
+                        oracle_id: finding.oracle_id,
+                    },
+                    max_spinner_ms,
+                );
             }
             if first_other_failure.is_none() {
                 first_other_failure = Some(finding.oracle_id);
@@ -448,10 +465,11 @@ async fn replay_steps_on_session(
         }
     }
 
-    match first_other_failure {
+    let outcome = match first_other_failure {
         Some(other) => ReplayOutcome::Failed { oracle_id: other },
         None => ReplayOutcome::Passed,
-    }
+    };
+    (outcome, max_spinner_ms)
 }
 
 fn step_to_ipc(action: &StepAction, clean_base: &str) -> IpcRequest {
@@ -617,6 +635,7 @@ mod tests {
             original_steps: 1,
             shrunk_steps_count: 1,
             probes_used: 0,
+            spinner_elapsed_ms: 0,
             counterfactual_regressed_on_pr: None,
             disposition: disp,
         };

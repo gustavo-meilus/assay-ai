@@ -83,6 +83,7 @@ struct BrowserSummaryData {
     snapshot_path: String,
     ref_count: usize,
     blocked_egress_count: u32,
+    spinner_elapsed_ms: u64,
     socket_path: Option<String>,
 }
 
@@ -348,6 +349,7 @@ async fn run_browser_action(
             snapshot_path: payload.snapshot_path,
             ref_count: payload.ref_count,
             blocked_egress_count: payload.blocked_egress_count,
+            spinner_elapsed_ms: payload.telemetry.spinner_elapsed_ms,
             socket_path: sock,
         },
         ExitCode::SUCCESS,

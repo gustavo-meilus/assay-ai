@@ -2,3 +2,4 @@
 
 pub mod actionability;
 pub mod daemon;
+pub mod spinner;
