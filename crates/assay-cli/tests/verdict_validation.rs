@@ -93,11 +93,15 @@ fn graduate_rejects_forged_two_of_three_confirmed_verdict() -> Result<(), Box<dy
         .output()?;
 
     let _ = fs::remove_dir_all(&temp);
+    let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
         !output.status.success(),
-        "expected forged 2/3 verdict to fail graduation, stdout={}, stderr={}",
+        "expected forged 2/3 verdict to fail graduation, stdout={}, stderr={stderr}",
         String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(
+        stderr.contains("3/3") && stderr.contains("2/3"),
+        "expected stderr to report 3/3 validation failure for 2/3 payload, got: {stderr}"
     );
     Ok(())
 }

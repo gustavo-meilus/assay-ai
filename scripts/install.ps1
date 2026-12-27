@@ -137,7 +137,7 @@ try {
     $expectedHash = $null
     $resolvedArchive = $null
     $pattern = if ($tag -eq 'latest') {
-        "^([0-9a-fA-F]{64})\s+\*?(assay-[^\s]+-$([regex]::Escape($platform))\.zip)$"
+        "^([0-9a-fA-F]{64})\s+\*?(assay-[^\s/\\]+-$([regex]::Escape($platform))\.zip)$"
     } else {
         "^([0-9a-fA-F]{64})\s+\*?($([regex]::Escape($archiveName)))$"
     }

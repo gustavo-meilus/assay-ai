@@ -179,7 +179,9 @@ const SKIP_MARKERS: &[&str] = &[
 struct DiffScanState {
     prev_old_file: Option<String>,
     current_file: Option<String>,
-    in_added_block_comment: bool,
+    in_hunk: bool,
+    old_in_block_comment: bool,
+    new_in_block_comment: bool,
     removed_assertions: usize,
     added_assertions: usize,
     violations: Vec<AntiMaskingViolation>,
@@ -190,7 +192,9 @@ impl DiffScanState {
         Self {
             prev_old_file: None,
             current_file: None,
-            in_added_block_comment: false,
+            in_hunk: false,
+            old_in_block_comment: false,
+            new_in_block_comment: false,
             removed_assertions: 0,
             added_assertions: 0,
             violations: Vec::new(),
@@ -206,7 +210,8 @@ impl DiffScanState {
         );
         self.removed_assertions = 0;
         self.added_assertions = 0;
-        self.in_added_block_comment = false;
+        self.old_in_block_comment = false;
+        self.new_in_block_comment = false;
     }
 
     fn handle_header(&mut self, line: &str) -> bool {
@@ -214,7 +219,16 @@ impl DiffScanState {
             self.reset_hunk();
             self.current_file = None;
             self.prev_old_file = None;
+            self.in_hunk = false;
             return true;
+        }
+        if line.starts_with("@@ ") {
+            self.reset_hunk();
+            self.in_hunk = true;
+            return true;
+        }
+        if self.in_hunk {
+            return false;
         }
         if let Some(rest) = line.strip_prefix("--- a/") {
             self.reset_hunk();
@@ -247,10 +261,6 @@ impl DiffScanState {
             self.current_file = Some(rest.trim().to_owned());
             return true;
         }
-        if line.starts_with("@@ ") {
-            self.reset_hunk();
-            return true;
-        }
         false
     }
 }
@@ -269,20 +279,13 @@ pub fn check_regression_diff_anti_masking(diff_text: &str) -> Result<(), Vec<Ant
         if state.handle_header(line) {
             continue;
         }
-        let Some(file_path) = state.current_file.as_deref() else {
+        let Some(file_path) = state.current_file.clone() else {
             continue;
         };
-        if !is_protected_regression_path(file_path) {
+        if !is_protected_regression_path(&file_path) {
             continue;
         }
-        inspect_regression_line(
-            file_path,
-            line,
-            &mut state.in_added_block_comment,
-            &mut state.removed_assertions,
-            &mut state.added_assertions,
-            &mut state.violations,
-        );
+        inspect_regression_line(&file_path, line, &mut state);
     }
 
     state.reset_hunk();
@@ -297,41 +300,151 @@ fn is_protected_regression_path(path: &str) -> bool {
     normalized.starts_with("tests/regression/") || normalized.contains("/tests/regression/")
 }
 
-fn inspect_regression_line(
-    file_path: &str,
-    line: &str,
-    in_added_block_comment: &mut bool,
-    removed_assertions: &mut usize,
-    added_assertions: &mut usize,
-    violations: &mut Vec<AntiMaskingViolation>,
-) {
+fn inspect_regression_line(file_path: &str, line: &str, state: &mut DiffScanState) {
     if let Some(added) = line.strip_prefix('+') {
-        if contains_skip_marker(added) {
-            violations.push(AntiMaskingViolation {
+        let seg = split_code_and_comments(state.new_in_block_comment, added);
+        state.new_in_block_comment = seg.in_block_comment;
+        if contains_skip_marker(&seg.code) {
+            state.violations.push(AntiMaskingViolation {
                 file_path: file_path.to_owned(),
                 reason: format!("Inserted skip/fixme marker: {}", added.trim()),
             });
         }
-        let commented_assertion = is_commented_out_assertion(added)
-            || (*in_added_block_comment && is_assertion_line(added));
-        if commented_assertion {
-            violations.push(AntiMaskingViolation {
+        if is_assertion_line(&seg.comment) {
+            state.violations.push(AntiMaskingViolation {
                 file_path: file_path.to_owned(),
                 reason: format!("Commented-out assertion: {}", added.trim()),
             });
         }
-        if !commented_assertion && !*in_added_block_comment && is_assertion_line(added) {
-            *added_assertions += 1;
+        if is_assertion_line(&seg.code) {
+            state.added_assertions += 1;
         }
-        *in_added_block_comment = advance_block_comment(*in_added_block_comment, added);
         return;
     }
 
-    if let Some(removed) = line.strip_prefix('-')
-        && is_assertion_line(removed)
-        && !is_commented_out_assertion(removed)
-    {
-        *removed_assertions += 1;
+    if let Some(removed) = line.strip_prefix('-') {
+        let seg = split_code_and_comments(state.old_in_block_comment, removed);
+        state.old_in_block_comment = seg.in_block_comment;
+        if is_assertion_line(&seg.code) {
+            state.removed_assertions += 1;
+        }
+        return;
+    }
+
+    if let Some(ctx) = line.strip_prefix(' ') {
+        let old_seg = split_code_and_comments(state.old_in_block_comment, ctx);
+        let new_seg = split_code_and_comments(state.new_in_block_comment, ctx);
+        state.old_in_block_comment = old_seg.in_block_comment;
+        state.new_in_block_comment = new_seg.in_block_comment;
+        if is_assertion_line(&old_seg.code) && !is_assertion_line(&new_seg.code) {
+            state.removed_assertions += 1;
+            if is_assertion_line(&new_seg.comment) {
+                state.violations.push(AntiMaskingViolation {
+                    file_path: file_path.to_owned(),
+                    reason: format!("Commented-out assertion: {}", ctx.trim()),
+                });
+            }
+        }
+    }
+}
+
+struct LineSegments {
+    code: String,
+    comment: String,
+    in_block_comment: bool,
+}
+
+fn split_code_and_comments(mut in_block: bool, line: &str) -> LineSegments {
+    let mut code = String::new();
+    let mut comment = String::new();
+    let bytes = line.as_bytes();
+    let mut idx = 0usize;
+    let mut local_star_comment = false;
+    let mut quote: Option<u8> = None;
+
+    if !in_block {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with('*') && !trimmed.starts_with("*/") {
+            local_star_comment = true;
+            idx = line.len() - trimmed.len() + 1;
+        }
+    }
+
+    while idx < bytes.len() {
+        if in_block || local_star_comment {
+            if bytes[idx] == b'*' && bytes.get(idx + 1) == Some(&b'/') {
+                in_block = false;
+                local_star_comment = false;
+                push_sep(&mut code);
+                push_sep(&mut comment);
+                idx += 2;
+                continue;
+            }
+            idx = push_next_char(&mut comment, line, idx);
+            continue;
+        }
+
+        if let Some(q) = quote {
+            let b = bytes[idx];
+            idx = push_next_char(&mut code, line, idx);
+            if b == b'\\' && idx < bytes.len() {
+                idx = push_next_char(&mut code, line, idx);
+            } else if b == q {
+                quote = None;
+            }
+            continue;
+        }
+
+        if bytes[idx] == b'/' && bytes.get(idx + 1) == Some(&b'/') {
+            append_tail_comment(&mut comment, &line[idx + 2..]);
+            break;
+        }
+        if bytes[idx] == b'#' && (idx == 0 || bytes[idx - 1].is_ascii_whitespace()) {
+            append_tail_comment(&mut comment, &line[idx + 1..]);
+            break;
+        }
+        if bytes[idx] == b'/' && bytes.get(idx + 1) == Some(&b'*') {
+            in_block = true;
+            push_sep(&mut code);
+            push_sep(&mut comment);
+            idx += 2;
+            continue;
+        }
+        if bytes[idx] == b'*' && bytes.get(idx + 1) == Some(&b'/') && code.trim().is_empty() {
+            idx += 2;
+            continue;
+        }
+        let b = bytes[idx];
+        if b == b'\'' || b == b'"' || b == b'`' {
+            quote = Some(b);
+        }
+        idx = push_next_char(&mut code, line, idx);
+    }
+
+    LineSegments {
+        code,
+        comment,
+        in_block_comment: in_block,
+    }
+}
+
+fn push_sep(buf: &mut String) {
+    if !buf.is_empty() && !buf.ends_with(' ') {
+        buf.push(' ');
+    }
+}
+
+fn append_tail_comment(comment: &mut String, tail: &str) {
+    push_sep(comment);
+    comment.push_str(tail);
+}
+
+fn push_next_char(buf: &mut String, line: &str, idx: usize) -> usize {
+    if let Some(ch) = line[idx..].chars().next() {
+        buf.push(ch);
+        idx + ch.len_utf8()
+    } else {
+        line.len()
     }
 }
 
@@ -366,53 +479,6 @@ pub fn check_regression_source_markers(
     violations
 }
 
-fn is_commented_out_assertion(line: &str) -> bool {
-    let trimmed = line.trim();
-    if let Some(body) = trimmed
-        .strip_prefix("//")
-        .or_else(|| trimmed.strip_prefix('#'))
-    {
-        return is_assertion_line(body.trim());
-    }
-    if let Some(body) = trimmed.strip_prefix("/*") {
-        let inner = body.strip_suffix("*/").unwrap_or(body).trim();
-        return is_assertion_line(inner);
-    }
-    if !trimmed.starts_with("*/")
-        && let Some(body) = trimmed.strip_prefix('*')
-    {
-        let inner = body.strip_suffix("*/").unwrap_or(body).trim();
-        return is_assertion_line(inner);
-    }
-    false
-}
-
-fn advance_block_comment(mut in_comment: bool, line: &str) -> bool {
-    let bytes = line.as_bytes();
-    let mut i = 0;
-    while i + 1 < bytes.len() {
-        if in_comment {
-            if bytes[i] == b'*' && bytes[i + 1] == b'/' {
-                in_comment = false;
-                i += 2;
-                continue;
-            }
-            i += 1;
-            continue;
-        }
-        if bytes[i] == b'/' && bytes[i + 1] == b'/' {
-            break;
-        }
-        if bytes[i] == b'/' && bytes[i + 1] == b'*' {
-            in_comment = true;
-            i += 2;
-            continue;
-        }
-        i += 1;
-    }
-    in_comment
-}
-
 fn flush_hunk(
     current_file: Option<&str>,
     removed_assertions: usize,
@@ -438,7 +504,10 @@ fn contains_skip_marker(line: &str) -> bool {
 
 fn is_assertion_line(line: &str) -> bool {
     let trimmed = line.trim();
-    trimmed.contains("expect(") || trimmed.starts_with("assert") || trimmed.contains(" assert ")
+    trimmed.contains("expect(")
+        || trimmed.starts_with("assert")
+        || trimmed.contains(" assert ")
+        || trimmed.contains("assert(")
 }
 
 #[cfg(test)]
@@ -709,5 +778,123 @@ diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
                 if v.iter().any(|x| x.reason.contains("Commented-out assertion"))
                     && v.iter().any(|x| x.reason.contains("Net assertion deletion"))
         ));
+    }
+
+    #[test]
+    fn anti_masking_blocks_context_line_block_wrap_and_inline_prefixes() {
+        let context_wrap = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,3 @@
++  /*
+   expect(total).toBe(100);
++  */
+";
+        let err = check_regression_diff_anti_masking(context_wrap);
+        assert!(matches!(
+            err,
+            Err(ref v)
+                if v.iter().any(|x| x.reason.contains("Commented-out assertion"))
+                    && v.iter().any(|x| x.reason.contains("Net assertion deletion"))
+        ));
+
+        let pre_existing_block = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,3 +4,4 @@
+   /*
+   expect(old).toBe(1);
+   */
++  expect(newVal).toBe(2);
+";
+        assert!(check_regression_diff_anti_masking(pre_existing_block).is_ok());
+
+        for replacement in [
+            "+  ; /* expect(total).toBe(100); */",
+            "+  ; // expect(total).toBe(100);",
+            "+  ; # assert total == 100",
+        ] {
+            let diff = format!(
+                "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,1 @@
+-  expect(total).toBe(100);
+{replacement}
+"
+            );
+            let res = check_regression_diff_anti_masking(&diff);
+            assert!(
+                matches!(
+                    res,
+                    Err(ref v)
+                        if v.iter().any(|x| x.reason.contains("Commented-out assertion"))
+                            && v.iter().any(|x| x.reason.contains("Net assertion deletion"))
+                ),
+                "expected rejection for {replacement}, got {res:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn anti_masking_preserves_live_assertions_beside_comments_and_hunk_dashes() {
+        let inline_note = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,1 @@
+-  expect(total).toBe(100);
++  /* note */ expect(total).toBe(100);
+";
+        assert!(check_regression_diff_anti_masking(inline_note).is_ok());
+
+        let closing_block_note = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,2 @@
+-  expect(total).toBe(100);
++  /* note
++   */ expect(total).toBe(100);
+";
+        assert!(check_regression_diff_anti_masking(closing_block_note).is_ok());
+
+        let removed_noted_assertion = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,0 @@
+-  /* note */ expect(total).toBe(100);
+";
+        assert!(matches!(
+            check_regression_diff_anti_masking(removed_noted_assertion),
+            Err(ref v) if v.len() == 1 && v[0].reason.contains("Net assertion deletion")
+        ));
+
+        let removed_dash_line = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,2 +4,0 @@
+--- sql comment
+-  expect(total).toBe(100);
+";
+        assert!(matches!(
+            check_regression_diff_anti_masking(removed_dash_line),
+            Err(ref v) if v.len() == 1 && v[0].reason.contains("Net assertion deletion")
+        ));
+
+        let string_with_slashes_and_hash = "\
+diff --git a/tests/regression/pay.spec.ts b/tests/regression/pay.spec.ts
+--- a/tests/regression/pay.spec.ts
++++ b/tests/regression/pay.spec.ts
+@@ -4,1 +4,1 @@
+-  expect(total).toBe(100);
++  expect(page.locator('#pay')).toHaveURL('https://example.com');
+";
+        assert!(check_regression_diff_anti_masking(string_with_slashes_and_hash).is_ok());
     }
 }
