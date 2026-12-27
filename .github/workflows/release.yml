@@ -31,7 +31,7 @@ jobs:
             archive: tar.gz
             bin: assay
           - label: darwin-arm64
-            os: macos-14
+            os: macos-15
             target: aarch64-apple-darwin
             archive: tar.gz
             bin: assay
