@@ -1,0 +1,39 @@
+{
+  "lead_id": "B09",
+  "run_id": "run-local",
+  "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+  "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+  "original_steps": 3,
+  "shrunk_steps_count": 2,
+  "probes_used": 3,
+  "spinner_elapsed_ms": 0,
+  "counterfactual_regressed_on_pr": null,
+  "disposition": {
+    "disposition": "confirmed",
+    "lead_id": "B09",
+    "oracle_id": "tier2.seat_limit",
+    "shrunk_steps": [
+      {
+        "step_index": 0,
+        "action": {
+          "kind": "open",
+          "url": "/settings/seats"
+        },
+        "expected_route": "/settings/seats"
+      },
+      {
+        "step_index": 2,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"add-seat\"]"
+        },
+        "expected_route": null
+      }
+    ],
+    "replays_failed": 3,
+    "replays_total": 3,
+    "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+    "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+    "ledger_seq": 0
+  }
+}

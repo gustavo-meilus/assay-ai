@@ -1,0 +1,26 @@
+{
+  "lead_id": "B03",
+  "oracle_id": "tier1.spinner_timeout",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/ui/spinner-stall"
+      },
+      "expected_route": "/ui/spinner-stall"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"load-report\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

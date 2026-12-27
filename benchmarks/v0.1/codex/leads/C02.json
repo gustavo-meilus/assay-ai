@@ -1,0 +1,35 @@
+{
+  "lead_id": "C02",
+  "oracle_id": "tier2.refund_window",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/refunds/request"
+      },
+      "expected_route": "/refunds/request"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "fill",
+        "target": "[data-testid=\"order-age-days\"]",
+        "value": "10"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"request-refund\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

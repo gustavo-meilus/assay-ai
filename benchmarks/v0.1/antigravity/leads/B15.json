@@ -1,0 +1,34 @@
+{
+  "lead_id": "B15",
+  "oracle_id": "tier1.uncaught_js_error",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/modals/address-drawer"
+      },
+      "expected_route": "/modals/address-drawer"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"open-address-drawer\"]"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"save-address-btn\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

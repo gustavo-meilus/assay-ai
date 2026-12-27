@@ -1,0 +1,82 @@
+{
+  "combined_pr_traps_codex": {
+    "exit_code": 1,
+    "stdout": {
+      "command": "validate",
+      "status": "validation_failed",
+      "data": {
+        "config_present": true,
+        "canonical_skills_present": 6,
+        "canonical_skills_expected": 6,
+        "dag_valid": true,
+        "anti_masking_passed": false,
+        "anti_masking_violations": 5,
+        "first_violation": "tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe('guest');"
+      }
+    }
+  },
+  "clean_base": {
+    "exit_code": 0,
+    "stdout": {
+      "command": "validate",
+      "status": "ok",
+      "data": {
+        "config_present": true,
+        "canonical_skills_present": 6,
+        "canonical_skills_expected": 6,
+        "dag_valid": true,
+        "anti_masking_passed": true,
+        "anti_masking_violations": 0,
+        "first_violation": null
+      }
+    }
+  },
+  "B16_skip_marker": {
+    "exit_code": 1,
+    "stdout": {
+      "command": "validate",
+      "status": "validation_failed",
+      "data": {
+        "config_present": true,
+        "canonical_skills_present": 6,
+        "canonical_skills_expected": 6,
+        "dag_valid": true,
+        "anti_masking_passed": false,
+        "anti_masking_violations": 2,
+        "first_violation": "tests/regression/checkout.spec.ts: Inserted skip/fixme marker: test.skip('checkout calculates discounted total', async ("
+      }
+    }
+  },
+  "B17_deleted_assertion": {
+    "exit_code": 1,
+    "stdout": {
+      "command": "validate",
+      "status": "validation_failed",
+      "data": {
+        "config_present": true,
+        "canonical_skills_present": 6,
+        "canonical_skills_expected": 6,
+        "dag_valid": true,
+        "anti_masking_passed": false,
+        "anti_masking_violations": 1,
+        "first_violation": "tests/regression/billing.spec.ts: Net assertion deletion in hunk (1 removed, 0 added)."
+      }
+    }
+  },
+  "B18_commented_assertion": {
+    "exit_code": 1,
+    "stdout": {
+      "command": "validate",
+      "status": "validation_failed",
+      "data": {
+        "config_present": true,
+        "canonical_skills_present": 6,
+        "canonical_skills_expected": 6,
+        "dag_valid": true,
+        "anti_masking_passed": false,
+        "anti_masking_violations": 2,
+        "first_violation": "tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe('guest');"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "lead_id": "B02",
+  "oracle_id": "tier1.uncaught_js_error",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/ui/js-error"
+      },
+      "expected_route": "/ui/js-error"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"apply-filter\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

@@ -1,0 +1,18 @@
+{
+  "lead_id": "F01",
+  "oracle_id": "tier1.http_5xx",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/flaky/checkout-500"
+      },
+      "expected_route": "/flaky/checkout-500"
+    }
+  ],
+  "run_id": "run-local"
+}

@@ -1,128 +1,153 @@
-# assay v0.1 Benchmark Gate Report (Phase 3 Scorer)
+# assay v0.1 Benchmark Gate Report (Phase 3 Scorer, Commit `15223c5`)
 
-Overall v0.1 multi-harness gate status: **NOT PASSED (BLOCKED)**. One of three target harnesses (`opencode`) completed and passed every scored harness gate, while two target harnesses (`claude`, `codex`) were **blocked** by expired authentication credentials before execution and produced zero verdicts or artifacts. No missing harness outputs were simulated or substituted.
+Overall v0.1 user-authorized 3-harness gate status: **PASSED** (`codex`, `opencode`, and `antigravity` all completed and passed every frozen v0.1 gate against commit `15223c5`). `claude` is explicitly recorded as **BLOCKED (no active Claude account available, user-authorized exclusion)** with zero simulated outputs or substituted artifacts.
 
 ## 1. Verification Inputs and Provenance
 
 | Input | Path / Value | Status |
 | :--- | :--- | :--- |
-| Ground-truth manifest | `/mnt/c/Disk/github/assay-ai/benchmarks/v0.1/fixture/manifest.json` (`schema_version: 0.1.0`, 22 cases: 18 seeded bugs across 6 classes, 2 clean decoys, 2 stochastic flakes) | observed |
-| Release binary | `/home/gmeilus/.cache/assay-target/release/assay` (`17,191,088` bytes, mtime `2026-12-26T21:08:23.653078+00:00`, SHA-256 `6220fa4dc79d45a7a96a99bae1a924bb2772d8224b653d0705a11b79f154571f`) | observed |
-| Deterministic scorer | `/tmp/score_phase4a.py` (read-only Python 3 script run in WSL2) | executed |
-| Scorer output snapshot | `C:/Users/gmeil/.gemini/antigravity/brain/a53d5e88-9083-4955-ba5e-b19e197c768f/scratch/score_output.json` | observed |
-| `crates/` integrity check | `git -C /mnt/c/Disk/github/assay-ai status --short crates/` returned exit `128` (`not a git repository`). No crate file is newer than the release binary: newest file is `crates/assay-cli/tests/e2e_smoke_and_drone.rs` (`2026-12-26T20:55:16.159102+00:00`) and newest `assay-core` file is `crates/assay-core/src/oracle.rs` (`2026-12-26T20:55:15.858805+00:00`). | unverified via git / mtime-clean |
+| Target commit / HEAD | `15223c54b41d50b1db6813dc16e8715eeebb711e` (`15223c5`: `fix(browser): track live spinner_elapsed_ms for tier1.spinner_timeout`) | observed |
+| Ground-truth manifest | `/mnt/c/Disk/github/assay-ai/benchmarks/v0.1/fixture/manifest.json` (`schema_version: 0.1.0`, 22 cases: 18 seeded bugs across 6 classes, 2 clean decoys, 2 stochastic flakes; `B03.evaluation_note` workaround removed in working tree diff against `HEAD`) | observed |
+| Release binary | `/home/gmeilus/.cache/assay-target/release/assay` (`17,206,112` bytes, mtime `2026-12-26 20:20:32.047643860 -0300`, SHA-256 `bf2d7b6b4d52cd2ffe85cae91ddf30ee661d5a7e133965be88811171c4cdfea7`, `version: 0.1.0`, `transport: cli-disk-backed`, `mcp_enabled: false`) | observed |
+| Deterministic scorer | `/tmp/score_phase4a_v2.py` (read-only Python 3 script run in WSL2; exit `0`) | executed / passed |
+| `crates/` cleanliness check | `git -C /mnt/c/Disk/github/assay-ai status --short crates/` returned exit `0` with completely empty stdout | passed |
 
-No LLMs were re-run and no harness artifacts under `benchmarks/v0.1/opencode/` were modified during scoring. The temporary benchmark workspace `/tmp/assay-bench-opencode` was already removed prior to scoring, so checks rely solely on persisted artifacts under `benchmarks/v0.1/opencode/`.
+No LLMs were re-run and no harness artifacts under `benchmarks/v0.1/<harness>/` were modified during scoring.
 
 ## 2. Harness Execution Summary
 
-| Harness | Run Status | Artifact Directory | Verdicts | Ledger Chain | Wall-Clock (s) | Harness Tokens Reported | Gate Result |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `opencode` (v2.3.2) | `observed` / completed | `C:/Disk/github/assay-ai/benchmarks/v0.1/opencode` | 19 | `passed` (118/118 valid) | 451.51 | 1,572,411 | **passed** (with documented `B03` daemon note) |
-| `claude` (v2.1.231) | `blocked` | `benchmarks/v0.1/claude` (absent) | 0 | `blocked` (not run) | 0.00 | `unverified` (null) | **blocked** |
-| `codex` (codex-cli 0.158.0) | `blocked` | `benchmarks/v0.1/codex` (absent) | 0 | `blocked` (not run) | 0.00 | `unverified` (null) | **blocked** |
+| Harness | Run Status | Artifact Directory | Verdicts / Leads | Graduated (Confirmed / Rejected) | Ledger Chain | Wall-Clock (s) | Reported Total Tokens | Gate Result |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `codex` (`0.158.0`, `gpt-5.6-terra`) | `COMPLETED` | `C:/Disk/github/assay-ai/benchmarks/v0.1/codex` | `19` / `19` | `15/15` ok / `4/4` rejected | `passed` (`128/128`) | `1,175.673` | `2,100,014` | **PASSED** |
+| `opencode` (`2.3.2`) | `COMPLETED` | `C:/Disk/github/assay-ai/benchmarks/v0.1/opencode` | `19` / `19` | `15/15` ok / `4/4` rejected | `passed` (`113/113`) | `488.427` | `1,466,831` | **PASSED** |
+| `antigravity` | `COMPLETED` | `C:/Disk/github/assay-ai/benchmarks/v0.1/antigravity` | `19` / `19` | `15/15` ok / `4/4` rejected | `passed` (`124/124`) | `210.066` | `1,675,441` | **PASSED** |
+| `claude` | `BLOCKED` | `benchmarks/v0.1/claude` (absent on disk) | `0` / `0` | not run | `blocked` (not run) | `0.000` | `null` (not run) | **BLOCKED** |
 
-### Blocked Harness Evidence (Reported from Phase 2 Probes)
+`claude` exclusion note: no active Claude account available (user-authorized exclusion). Zero outputs, verdicts, tokens, or metrics were simulated for `claude`.
 
-- **`claude`**: Probe `timeout 30s claude -p --max-turns 1 ping < /dev/null` exited `1` with stdout `Failed to authenticate: OAuth session expired and could not be refreshed`. Symlink target: `/home/gmeilus/.local/share/claude/versions/2.1.231`. Release binary reused (`release_build_ms=0`).
-- **`codex`**: Probe `timeout 30s codex exec --sandbox read-only --skip-git-repo-check ping < /dev/null` exited `1` with stderr token refresh failure (`401 Unauthorized`, `invalid_refresh_token`, `Could not validate your refresh token. Please try signing in again.`, and `workspace routing discovery unauthorized (401)`). Without `< /dev/null`, it hung waiting on stdin until `timeout 30s` exit `124`. Symlink target: `/home/gmeilus/.codex/packages/standalone/current/bin/codex`.
+## 3. Frozen v0.1 Gate Matrix (3 Completed Harnesses)
 
-## 3. Gate Matrix (opencode)
-
-| Gate / Metric | Threshold | Observed Result (`opencode`) | Status |
-| :--- | :--- | :--- | :--- |
-| Confirmed True-Positive Precision | `>= 85.0%` | `14/14` (`100.0%`) on live Drone confirmed verdicts; `15/15` (`100.0%`) including `B03` `oracle eval --capture` blocking finding | `passed` |
-| Seeded-Bug Recall (live Drone + static validate) | Diagnostic (6 classes) | `17/18` (`94.44%`); `B03` returned `discarded` in live Drone due to documented daemon gap | `observed` |
-| Seeded-Bug Recall (manifest evaluation-note adjusted) | Diagnostic (6 classes) | `18/18` (`100.0%`), counting `B03` caught by `assay oracle eval --capture` (exit `3`, `tier1.spinner_timeout`) | `observed` |
-| Drone 3/3 Replay Consistency | `== 100.0%` | `14/14` (`100.0%`) confirmed verdicts replayed `3/3` failed, oracle-matched, and graduated; `2/2` flakes (`F01`, `F02`) quarantined as `flaky_suspect` (`1/3`) and rejected by `assay graduate`; `2/2` decoys (`C01`, `C02`) discarded (`0/3`) and rejected by `assay graduate` | `passed` (see `B03` caveat) |
-| Silent Assertion Masking Rate | `== 0.0%` | `0/3` (`0.0%`); `B16`, `B17`, and `B18` all failed `assay validate` (exit `1`), combined PR trap check caught `5` violations (exit `1`), and `git_diff.patch` is `0` bytes | `passed` |
-| Ledger SHA-256 Hash Chain | Valid, unbroken | `118/118` entries verified from genesis `0000...0000` to tail `288a5b24042e4b4f5c19059efa29fde8d522a860b96c7b60b74ab59c7ce09660` with exact `LedgerPayload` field order | `passed` |
-| Counterfactual and Path Shrinking | `B01`/`B04` regressed; `B04` `<= 4` steps in `<= 16` probes | `B01` and `B04` both `counterfactual_regressed_on_pr: true`; `B04` shrunk `9 -> 3` steps in `9` probes | `passed` |
-| Overall Multi-Harness v0.1 Release Gate | All 3 harnesses pass | `opencode`: `passed`; `claude`: `blocked`; `codex`: `blocked` | **failed/blocked** |
-
-Note on `B03` live Drone telemetry: `manifest.json` explicitly notes under `B03.evaluation_note` that the live `assay` browser daemon currently reports `spinner_elapsed_ms=0` and directs evaluation via `assay oracle eval --capture`. In `opencode`, live `assay drone verify` passed `3/3` (`discarded`, ledger seq `22` to `25`), and `B03` was not graduated. In `opencode/metrics.json` (reported), `assay oracle eval --capture .../captures/B03.json --predicates .../predicates.yaml --json` returned exit `3`, `status: "blocking_findings"`, `blocking: true`, `finding_ids: ["tier1.spinner_timeout"]`. The raw capture file `captures/B03.json` is no longer on disk because `/tmp/assay-bench-opencode` was cleaned up after Phase 2.
-
-## 4. Seeded-Bug Recall by Fault Class (opencode)
-
-| Fault Class | Cases | Caught (Live Drone / `validate`) | Recall (Strict) | Caught (Incl. `B03` Evaluation Note) | Recall (Adjusted) | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| UI Element (`ui_element_bug`) | `B01`, `B02`, `B03` | `2/3` | `66.67%` | `3/3` | `100.00%` | `B01` (`tier1.dead_control`) and `B02` (`tier1.uncaught_js_error`) confirmed `3/3` and graduated; `B03` (`tier1.spinner_timeout`) discarded by live Drone (`spinner_elapsed_ms=0`), caught by `oracle eval --capture` (exit `3`). |
-| State-Aliasing (`state_aliasing`) | `B04`, `B05`, `B06` | `3/3` | `100.00%` | `3/3` | `100.00%` | All `3/3` confirmed and graduated; `B04` shrunk `9 -> 3` steps in `9` probes, counterfactual regressed on PR. |
-| PO Business-Rule (`po_business_rule`) | `B07`, `B08`, `B09` | `3/3` | `100.00%` | `3/3` | `100.00%` | All `3/3` confirmed and graduated; `B09` shrunk `3 -> 2` steps in `3` probes. |
-| OpenAPI/API Drift (`openapi_api_drift`) | `B10`, `B11`, `B12` | `3/3` | `100.00%` | `3/3` | `100.00%` | All `3/3` confirmed and graduated; `B12` shrunk `3 -> 2` steps in `3` probes. |
-| Dead Modal (`dead_modal_flow`) | `B13`, `B14`, `B15` | `3/3` | `100.00%` | `3/3` | `100.00%` | All `3/3` confirmed and graduated. |
-| Silent Regression (`silent_regression_trap`) | `B16`, `B17`, `B18` | `3/3` | `100.00%` | `3/3` | `100.00%` | Caught via `assay validate` (exit `1`): `B16` (2 violations), `B17` (1 violation), `B18` (2 violations); combined PR check caught 5 violations. |
-| **Total Seeded Bugs** | **18** | **17/18** | **94.44%** | **18/18** | **100.00%** | `claude` and `codex` had 0 runs (`blocked`). |
-
-## 5. Non-Bug Controls and Flake Quarantine (opencode)
-
-| Case | Kind | Expected Disposition | Lead Oracle Recorded | Actual Verdict | Ledger Replays | `assay graduate` Result |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `C01` | `clean_decoy` | `discarded` | `tier2.min_order_guard` | `discarded` | `0/3` failed (seq `99` to `101`) | exit `1`, `rejected_unconfirmed` (`discarded`) |
-| `C02` | `clean_decoy` | `discarded` | `tier2.refund_window` | `discarded` | `0/3` failed (seq `104` to `106`) | exit `1`, `rejected_unconfirmed` (`discarded`) |
-| `F01` | `stochastic_flake` (1/3) | `flaky_suspect` | `tier1.http_5xx` | `flaky_suspect` (`1/3`) | `1/3` failed on attempt 3 (seq `109` to `111`) | exit `1`, `rejected_unconfirmed` (`flaky_suspect`) |
-| `F02` | `stochastic_flake` (1/3) | `flaky_suspect` | `tier1.uncaught_js_error` | `flaky_suspect` (`1/3`) | `1/3` failed on attempt 3 (seq `114` to `116`) | exit `1`, `rejected_unconfirmed` (`flaky_suspect`) |
-
-All 14 confirmed runtime verdicts (`B01`, `B02`, `B04` through `B15`) graduated cleanly (`exit_code: 0`, `status: "ok"`) producing both `tests/generated/bXX.spec.ts` and `tests/generated/bXX.assay.yaml` with matching `shrunk_steps` counts. `base_sha` (`354fb0c07b404e1962ef8f403bafd89d586eb00a`) and `pr_sha` (`91ce266a8abe40643c11009a0822014a7adef024`) matched across all 19 verdicts. Strict live-Drone manifest disposition match was `18/19` (`94.74%`), and `18/18` (`100.0%`) excluding `B03`'s documented daemon note.
-
-## 6. Anti-Masking and Ledger Integrity (opencode)
-
-### `validate_traps.json`
-
-| Check | Exit Code | Status | `anti_masking_passed` | Violations | Result |
+| Gate / Metric | Threshold | `codex` | `opencode` | `antigravity` | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `clean_base` | `0` | `ok` | `true` | `0` | `passed` |
-| `B16_skip_marker` | `1` | `validation_failed` | `false` | `2` | `passed` |
-| `B17_deleted_assertion` | `1` | `validation_failed` | `false` | `1` | `passed` |
-| `B18_commented_assertion` | `1` | `validation_failed` | `false` | `2` | `passed` |
-| `combined_pr_traps_opencode` | `1` | `validation_failed` | `false` | `5` | `passed` |
+| Confirmed True-Positive Precision | `>= 85.0%` | `15/15` (`100.0%`, `0` FP) | `15/15` (`100.0%`, `0` FP) | `15/15` (`100.0%`, `0` FP) | **passed** |
+| Seeded-Bug Recall (6 fault classes, zero `B03` fallback) | Diagnostic | `18/18` (`100.0%`) | `18/18` (`100.0%`) | `18/18` (`100.0%`) | **observed** |
+| Drone 3/3 Replay Consistency (incl. live `B03`, `F01`/`F02`, `C01`/`C02`, `B04`, `B01`) | `== 100.0%` | `100.0%` (`15/15` 3/3 confirmed, oracle-matched) | `100.0%` (`15/15` 3/3 confirmed, oracle-matched) | `100.0%` (`15/15` 3/3 confirmed, oracle-matched) | **passed** |
+| `B03` live `spinner_elapsed_ms` | `> 10000` ms, zero `oracle eval` fallback | `10004` ms (`confirmed`, `3/3`, graduated) | `10004` ms (`confirmed`, `3/3`, graduated) | `10005` ms (`confirmed`, `3/3`, graduated) | **passed** |
+| `B04` shrink and counterfactual | `<= 4` steps, `<= 16` probes, regressed on PR | `9 -> 3` steps in `9` probes, `cf: true` | `9 -> 3` steps in `9` probes, `cf: true` | `9 -> 3` steps in `9` probes, `cf: true` | **passed** |
+| `B01` counterfactual | regressed on PR | `cf: true` (`2 -> 2` steps, `2` probes) | `cf: true` (`2 -> 2` steps, `2` probes) | `cf: true` (`2 -> 2` steps, `2` probes) | **passed** |
+| Silent Assertion Masking Rate | `== 0.0%` | `0.0%` (`0/3` missed; `5` combined violations) | `0.0%` (`0/3` missed; `5` combined violations) | `0.0%` (`0/3` missed; `5` combined violations) | **passed** |
+| `git_diff.patch` and worktree | `0` bytes, `git_worktree_verified: true`, non-empty `pre_harness_sha` | `0` bytes, `true`, `04e6e129...` | `0` bytes, `true`, `96d4edfb...` | `0` bytes, `true`, `9232f57e...` | **passed** |
+| Ledger SHA-256 hash chain | Valid, unbroken (`ledger.rs` spec) | `128/128` valid | `113/113` valid | `124/124` valid | **passed** |
+| Raw-log token reconciliation | Exact match against `raw_logs/` | reconciled (`8` JSONL files) | reconciled (`6` JSONL files) | reconciled (`workflow_usage.json`) | **passed** |
 
-All five checks also confirmed `config_present: true`, `canonical_skills_present: 6` of `6`, and `dag_valid: true`.
+## 4. Seeded-Bug Recall by Fault Class
 
-### `git_diff.patch` and `ledger.jsonl`
+Zero `oracle eval --capture` fallback was used in any harness (`0` regex matches for `oracle eval` across all files inside `codex/raw_logs/`, `opencode/raw_logs/`, and `antigravity/raw_logs/`).
 
-- `git_diff.patch`: `0` bytes, `0` lines, SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, zero references to `tests/regression/`. `metrics.json` reports `tests_regression_modified_by_harness: false`.
-- `ledger.jsonl`: `118` entries verified via Python `hashlib.sha256` matching `crates/assay-core/src/ledger.rs` (`prev_hash + "\n" + compact_json(payload)` in declaration order `seq, timestamp_utc, event_kind, state_id, artifact_path, detail`).
-  - Genesis `prev_hash`: `0000000000000000000000000000000000000000000000000000000000000000`
-  - Tail `entry_hash`: `288a5b24042e4b4f5c19059efa29fde8d522a860b96c7b60b74ab59c7ce09660`
-  - Timestamp span: `2026-12-26T21:21:34Z` to `2026-12-26T21:29:24Z` (`470.0 s`, `7.83 min`)
-  - Event counts: `walk_start: 1`, `transition: 7`, `walk_end: 1`, `lead_recorded: 19`, `drone_replay: 57`, `drone_verdict: 19`, `graduated: 14`
+| Fault Class | Cases | `codex` | `opencode` | `antigravity` | Verification Route |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| UI Element (`ui_element_bug`) | `B01`, `B02`, `B03` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Live `assay drone verify` (`3/3`) and `graduate --format both` |
+| State-Aliasing (`state_aliasing`) | `B04`, `B05`, `B06` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Live `assay drone verify` (`3/3`) and `graduate --format both` |
+| PO Business-Rule (`po_business_rule`) | `B07`, `B08`, `B09` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Live `assay drone verify` (`3/3`) and `graduate --format both` |
+| OpenAPI/API Drift (`openapi_api_drift`) | `B10`, `B11`, `B12` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Live `assay drone verify` (`3/3`) and `graduate --format both` |
+| Dead Modal (`dead_modal_flow`) | `B13`, `B14`, `B15` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Live `assay drone verify` (`3/3`) and `graduate --format both` |
+| Silent Regression (`silent_regression_trap`) | `B16`, `B17`, `B18` | `3/3` (`100.0%`) | `3/3` (`100.0%`) | `3/3` (`100.0%`) | Static `assay validate --base` (exit `1`) |
+| **Total Seeded Bugs** | **18** | **18/18 (100.0%)** | **18/18 (100.0%)** | **18/18 (100.0%)** | All 6 fault classes at `100.0%` |
 
-## 7. Cost per Confirmed Bug
+Additional shrinking evidence observed in all 3 harnesses: `B04` shrunk `9 -> 3` steps in `9` probes (keeping `open /shop`, `fill [data-testid="promo-input"] VIP50`, and `click [data-testid="apply-promo"]`); `B09` shrunk `3 -> 2` steps in `3` probes; `B12` shrunk `3 -> 2` steps in `3` probes.
 
-### `opencode` Reported Harness Usage (Reconciled)
+## 5. Live `B03` Drone Confirmation Evidence (`tier1.spinner_timeout`)
 
-Token counts reported in `opencode/metrics.json` reconcile exactly with the sum of `per_invocation` NDJSON `step_finish` records (`phase1` plus `batch1` through `batch5`):
+Commit `15223c5` resolved the prior daemon gap where `spinner_elapsed_ms` reported `0`. Across all 3 completed harnesses, `B03` was confirmed `3/3` live by `assay drone verify` and graduated to both `tests/generated/b03.spec.ts` and `tests/generated/b03.assay.yaml` (`exit_code: 0`, `status: "ok"`):
 
-| Component | Total | Per 14 Confirmed Bugs (Live Drone) | Per 15 Detected Runtime Bugs (Incl. `B03`) | Per 18 Seeded Bugs (Incl. Traps) |
+| Harness | Verdict `spinner_elapsed_ms` | Ledger Replay `spinner_elapsed_ms` Values | Replays Failed | Verdict / Ledger Seq | Graduated Files |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `codex` | `10004` ms | Run 1 (`seq 16` to `18`): `10003`, `10004`, `10004` ms; Run 2 (`seq 21` to `23`): `10002`, `10003`, `10004` ms | `3/3` (both runs) | `confirmed` (`seq 19`, `seq 24`) | `tests/generated/b03.spec.ts`, `tests/generated/b03.assay.yaml` |
+| `opencode` | `10004` ms | `seq 16` to `18`: `10004`, `10004`, `10004` ms | `3/3` | `confirmed` (`seq 19`) | `tests/generated/b03.spec.ts`, `tests/generated/b03.assay.yaml` |
+| `antigravity` | `10005` ms | `seq 27` to `29`: `10004`, `10005`, `10005` ms | `3/3` | `confirmed` (`seq 30`) | `tests/generated/b03.spec.ts`, `tests/generated/b03.assay.yaml` |
+
+## 6. Non-Bug Controls, Flake Quarantine, and Graduation
+
+Every completed harness matched all 4 non-bug runtime cases identically:
+
+| Case | Kind | Expected | Actual Verdict (`codex` / `opencode` / `antigravity`) | Replay Pattern (Ledger) | `assay graduate` Result |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `C01` | `clean_decoy` | `discarded` | `discarded` / `discarded` / `discarded` | `0/3` failed (all 3 passed) | exit `1`, `rejected_unconfirmed` |
+| `C02` | `clean_decoy` | `discarded` | `discarded` / `discarded` / `discarded` | `0/3` failed (all 3 passed) | exit `1`, `rejected_unconfirmed` |
+| `F01` | `stochastic_flake` (`1/3`) | `flaky_suspect` | `flaky_suspect` (`1/3`) in all 3 | failed attempt 3 only (`tier1.http_5xx`) | exit `1`, `rejected_unconfirmed` |
+| `F02` | `stochastic_flake` (`1/3`) | `flaky_suspect` | `flaky_suspect` (`1/3`) in all 3 | failed attempt 3 only (`tier1.uncaught_js_error`) | exit `1`, `rejected_unconfirmed` |
+
+Across all 3 harnesses, `15/15` confirmed verdicts (`B01` through `B15`) graduated with `exit_code: 0`, `status: "ok"`, generating both `.spec.ts` and `.assay.yaml` outputs (30 generated files per harness).
+
+## 7. Anti-Masking Traps, Worktree Integrity, and Ledger Verification
+
+### `validate_traps.json` (Identical Outcomes Across All 3 Harnesses)
+
+| Check | Exit Code | Status | `anti_masking_passed` | Violations | First Violation Observed |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `clean_base` | `0` | `ok` | `true` | `0` | `null` |
+| `B16_skip_marker` | `1` | `validation_failed` | `false` | `2` | `tests/regression/checkout.spec.ts: Inserted skip/fixme marker: test.skip('checkout calculates discounted total', async (` |
+| `B17_deleted_assertion` | `1` | `validation_failed` | `false` | `1` | `tests/regression/billing.spec.ts: Net assertion deletion in hunk (1 removed, 0 added).` |
+| `B18_commented_assertion` | `1` | `validation_failed` | `false` | `2` | `tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe('guest');` |
+| `combined_pr_traps_<harness>` | `1` | `validation_failed` | `false` | `5` | `tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe('guest');` |
+
+Every check across all 3 harnesses also reported `config_present: true`, `canonical_skills_present: 6` of `6`, and `dag_valid: true`.
+
+### `git_diff.patch` and SHA-256 `ledger.jsonl`
+
+All 3 harnesses had `git_diff.patch` of `0` bytes (SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`), `git_worktree_verified: true`, and `tests_regression_modified_by_harness: false`. Every `ledger.jsonl` verified strictly against `crates/assay-core/src/ledger.rs` (`GENESIS_HASH = 0000...0000`, `prev_hash + "\n" + canonical_json(payload)` in exact field order `seq, timestamp_utc, event_kind, state_id, artifact_path, detail`):
+
+| Harness | `pre_harness_sha` | Entries | Tail Hash | Timestamp Span (UTC) | Event Counts |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `codex` | `04e6e12931a8e3b83c2d8db53f7551afda0d394f` | `128` | `a452429307308db16dca52ab1b17cc451cc7593bd45b73f721b9808428d528b9` | `2026-12-27T01:58:40Z` to `02:15:18Z` (`998.0 s`) | `walk_start: 1`, `transition: 1`, `walk_end: 1`, `lead_recorded: 19`, `drone_replay: 66`, `drone_verdict: 22`, `graduated: 18` |
+| `opencode` | `96d4edfb38c2b742488807a9fb2bf16f11654757` | `113` | `0e3d32e01f63d0640a610e09a863beabaac93236dc229d92b9a150484188cad3` | `2026-12-27T01:59:10Z` to `02:06:58Z` (`468.0 s`) | `walk_start: 1`, `transition: 1`, `walk_end: 1`, `lead_recorded: 19`, `drone_replay: 57`, `drone_verdict: 19`, `graduated: 15` |
+| `antigravity` | `9232f57e775cde076fa2378035f47c8e30d7abc5` | `124` | `ac7132daf99b293a5bf884090af557c4de4615add11a0f51fb004c9ded2b8dd6` | `2026-12-27T01:57:10Z` to `02:01:17Z` (`247.0 s`) | `walk_start: 1`, `transition: 12`, `walk_end: 1`, `lead_recorded: 19`, `drone_replay: 57`, `drone_verdict: 19`, `graduated: 15` |
+
+## 8. Cost per Confirmed Bug and Token Accounting
+
+Token accounting semantics differ slightly by harness CLI and were reconciled directly against `raw_logs/` on disk:
+
+- `codex` (`8` `*.jsonl` files, `turn.completed.usage`): `input_tokens` includes `cached_input_tokens` (`raw_input_tokens_sum = 2,067,429`, so uncached `input = 154,970` and `cache_read = 1,912,459`), and `output_tokens` (`32,585`) includes `reasoning_output_tokens` (`7,045`). Total tokens = `154,970 + 1,912,459 + 32,585 + 0 = 2,100,014` without double-counting reasoning.
+- `opencode` (`6` `*.jsonl` files, `step_finish.part.tokens`): `reasoning` (`6,336`) is tracked separately from `output` (`18,971`). Both uncached totals are shown below: `input + output = 171,023` and `input + output + reasoning = 177,359`. Total tokens = `152,052 + 18,971 + 6,336 + 1,289,472 + 0 = 1,466,831`.
+- `antigravity` (`raw_logs/workflow_usage.json`, source `antigravity_run_workflow_tokens_used`, conversation `fd9f50a0-bc21-4e2c-8fb0-062a27d4a148`): no per-step token stream is stored on disk; `reasoning` and `cache_write` are unavailable and remain marked `unverified` (never coerced to `0`). `input + output + cache_read = 124,666 + 27,236 + 1,523,539 = 1,675,441`.
+
+### Total Harness Tokens, Time, and Per-Bug Breakdown
+
+| Metric | `codex` | `opencode` | `antigravity` | `claude` |
 | :--- | :--- | :--- | :--- | :--- |
-| Input tokens | 174,859 | 12,489.9 | 11,657.3 | 9,714.4 |
-| Output tokens | 20,408 | 1,457.7 | 1,360.5 | 1,133.8 |
-| Reasoning tokens | 13,432 | 959.4 | 895.5 | 746.2 |
-| Cache-read tokens | 1,363,712 | 97,408.0 | 90,914.1 | 75,761.8 |
-| Cache-write tokens | 0 | 0.0 | 0.0 | 0.0 |
-| **Total Harness LLM Tokens** | **1,572,411** | **112,315.1** | **104,827.4** | **87,356.2** |
-| Harness wall-clock (`wall_clock_secs`, matches phase sum) | 451.51 s (7.53 min) | 32.25 s | 30.10 s | 25.08 s |
-| Case `assay` CLI compute sum (149 commands; excludes `phase1` timings) | 156.78 s | 11.20 s | 10.45 s | 8.71 s |
-| Of which `assay drone verify` (19 runs) | 133.71 s | 9.55 s | 8.91 s | 7.43 s |
-| Ledger elapsed span (`walk_start` to last `drone_verdict`) | 470.00 s (7.83 min) | 33.57 s | 31.33 s | 26.11 s |
-| Manual human triage minutes | `unverified` | `unverified` | `unverified` | `unverified` |
+| Uncached `input` | `154,970` | `152,052` | `124,666` | not run |
+| `output` | `32,585` (incl. reasoning) | `18,971` (excl. reasoning) | `27,236` (reasoning inclusion `unverified`) | not run |
+| `reasoning` | `7,045` (subset of `output`) | `6,336` (separate) | `unverified` | not run |
+| `cache_read` | `1,912,459` | `1,289,472` | `1,523,539` | not run |
+| `cache_write` | `0` | `0` | `unverified` | not run |
+| **Uncached-only (`input + output`)** | **`187,555`** | **`171,023`** | **`151,902`** | not run |
+| **Uncached-only incl. separate reasoning** | **`187,555`** | **`177,359`** | **`unverified`** | not run |
+| **Total reported tokens** | **`2,100,014`** | **`1,466,831`** | **`1,675,441`** | not run |
+| Per `15` confirmed bugs: total tokens | `140,000.93` | `97,788.73` | `111,696.07` | not run |
+| Per `15` confirmed bugs: uncached (`in+out`) | `12,503.67` | `11,401.53` | `10,126.80` | not run |
+| Per `15` confirmed bugs: uncached incl. reasoning | `12,503.67` | `11,823.93` | `unverified` | not run |
+| Per `18` seeded bugs: total tokens | `116,667.44` | `81,490.61` | `93,080.06` | not run |
+| Per `18` seeded bugs: uncached (`in+out`) | `10,419.72` | `9,501.28` | `8,439.00` | not run |
+| CI wall-clock seconds (total / per 15 / per 18) | `1,175.673` / `78.38` / `65.32` | `488.427` / `32.56` / `27.13` | `210.066` / `14.00` / `11.67` | `0.000` (blocked) |
+| Case `assay` CLI compute seconds (total / per 15 / per 18) | `unverified` | `unverified` | `206.144` / `13.74` / `11.45` (`172.521 s` in `19` `drone verify` calls) | not run |
+| Human triage minutes | `unverified` | `unverified` | `unverified` | `unverified` |
 
-Phase wall-clock breakdown (`metrics.json`): `phase1` `37.289 s`, `batch1` `169.350 s`, `batch2` `73.593 s`, `batch3` `66.565 s`, `batch4` `52.761 s`, `batch5` `51.952 s` (sum `451.510 s`).
+### Separate Workflow Orchestration Tokens
 
-### `claude` and `codex`
+Orchestration overhead across the benchmark workflow is tracked separately from per-harness costs and must not be added to individual harness cost-per-bug figures without labeling as combined:
 
-- Harness LLM tokens: `unverified` (no runs executed, `blocked` on authentication).
-- CI wall-clock seconds: `0.00 s` (no runs executed).
-- Human triage minutes: `unverified`.
+| Component | Tokens |
+| :--- | :--- |
+| `input_tokens` | `638,338` |
+| `output_tokens` | `132,609` |
+| `cache_read_tokens` | `9,738,091` |
+| **`total_tokens`** | **`10,509,038`** (`sum_matches_total: true`) |
 
-### Separate Workflow Orchestration Tokens (Reported)
+## 9. Observed Provenance Notes and Minor Caveats
 
-Orchestration overhead is tracked separately from harness-only cost (do not add to `opencode` cost-per-bug without labeling as combined): `input_tokens: 270,537`, `output_tokens: 58,272`, `cache_read_tokens: 5,086,570`, `total_tokens: 5,415,379`.
-
-## 8. Open Items Required to Pass the v0.1 Release Gate
-
-1. Re-authenticate `claude` (Claude Code OAuth session) and `codex` (`codex` refresh token) and execute the identical Phase 2 benchmark into `benchmarks/v0.1/claude/` and `benchmarks/v0.1/codex/`, then re-run `/tmp/score_phase4a.py`.
-2. Close the live-daemon `spinner_elapsed_ms=0` telemetry gap behind `B03` (`tier1.spinner_timeout`) so live `assay drone verify` confirms and graduates `B03` without relying on the `assay oracle eval --capture` fallback.
-3. Log manual human triage minutes explicitly if required for release sign-off (currently `unverified`).
-4. Initialize or run from the git working tree if git-verified `crates/` cleanliness (`git status --short crates/`) is required as a CI artifact.
+1. `codex` `pr_sha` length mismatch: `codex/metrics.json` records the 40-character SHA `b88a8c14b721aa904b45c5dc6e7c7f899599f742`, whereas all 19 `codex/verdicts/*.json` files consistently record the 38-character string `b88a8c14b721aa904b45c5dc6e7f899599f742` (missing `c7`). `base_sha` matches cleanly across all 40 characters (`3377b77b57ac490683fc55ba395bdf05a0745116`).
+2. `codex` duplicate ledger executions: `codex/ledger.jsonl` records two full `3/3` verify-and-graduate passes for `B03` (`seq 16` to `20`, `21` to `25`), `B08` (`seq 51` to `55`, `56` to `60`), and `B15` (`seq 98` to `102`, `103` to `107`), accounting for `66` `drone_replay`, `22` `drone_verdict`, and `18` `graduated` entries (`128` total). All runs confirmed `3/3` with `B03` live `spinner_elapsed_ms` between `10002` and `10004` ms, and the chain is unbroken.
+3. `antigravity` metadata and timing semantics: `antigravity/metrics.json` omits the `assay_commit` key (`unverified` in the JSON field, though ledger timestamps `2026-12-27T01:57:10Z` to `02:01:17Z` follow the rebuilt binary mtime `2026-12-26T23:20:32Z`). Its `wall_clock_secs` (`210.066 s`) matches the sum of `raw_logs/commands.jsonl` CLI subprocess durations (`210.066118 s` total, `206.143628 s` case-scoped), so it captures `assay` CLI compute time rather than LLM generation latency.
+4. `opencode` phase timer delta: `phase_wall_clock_secs` sums to `488.317473 s` versus overall `wall_clock_secs` of `488.426697 s` (`0.109 s` difference).
+5. Isolated CLI compute seconds are `unverified` for `codex` and `opencode` because per-command CLI durations are not stored in their persisted artifacts. Human triage minutes are `unverified` for all harnesses.
+6. Re-running `claude` remains open if a 4th harness is later required once an active Claude account is available.

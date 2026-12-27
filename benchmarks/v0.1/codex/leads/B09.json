@@ -1,0 +1,35 @@
+{
+  "lead_id": "B09",
+  "oracle_id": "tier2.seat_limit",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/settings/seats"
+      },
+      "expected_route": "/settings/seats"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "fill",
+        "target": "[data-testid=\"invite-email\"]",
+        "value": "fourth@example.com"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"add-seat\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

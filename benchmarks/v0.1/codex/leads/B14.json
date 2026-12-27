@@ -1,0 +1,34 @@
+{
+  "lead_id": "B14",
+  "oracle_id": "tier2.modal_closed",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/modals/stuck-overlay"
+      },
+      "expected_route": "/modals/stuck-overlay"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"open-terms-modal\"]"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"close-terms-modal\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

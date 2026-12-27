@@ -1,0 +1,294 @@
+{
+  "B01": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B01.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B01",
+        "generated_files": [
+          "tests/generated/b01.spec.ts",
+          "tests/generated/b01.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B02": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B02.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B02",
+        "generated_files": [
+          "tests/generated/b02.spec.ts",
+          "tests/generated/b02.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B03": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B03.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B03",
+        "generated_files": [
+          "tests/generated/b03.spec.ts",
+          "tests/generated/b03.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B04": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B04.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B04",
+        "generated_files": [
+          "tests/generated/b04.spec.ts",
+          "tests/generated/b04.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B05": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B05.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B05",
+        "generated_files": [
+          "tests/generated/b05.spec.ts",
+          "tests/generated/b05.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B06": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B06.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B06",
+        "generated_files": [
+          "tests/generated/b06.spec.ts",
+          "tests/generated/b06.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B07": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B07.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B07",
+        "generated_files": [
+          "tests/generated/b07.spec.ts",
+          "tests/generated/b07.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B08": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B08.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B08",
+        "generated_files": [
+          "tests/generated/b08.spec.ts",
+          "tests/generated/b08.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B09": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B09.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B09",
+        "generated_files": [
+          "tests/generated/b09.spec.ts",
+          "tests/generated/b09.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B10": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B10.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B10",
+        "generated_files": [
+          "tests/generated/b10.spec.ts",
+          "tests/generated/b10.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B11": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B11.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B11",
+        "generated_files": [
+          "tests/generated/b11.spec.ts",
+          "tests/generated/b11.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B12": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B12.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B12",
+        "generated_files": [
+          "tests/generated/b12.spec.ts",
+          "tests/generated/b12.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
+  },
+  "B13": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B13.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B13",
+        "generated_files": [
+          "tests/generated/b13.spec.ts",
+          "tests/generated/b13.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B14": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B14.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B14",
+        "generated_files": [
+          "tests/generated/b14.spec.ts",
+          "tests/generated/b14.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "B15": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B15.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B15",
+        "generated_files": [
+          "tests/generated/b15.spec.ts",
+          "tests/generated/b15.assay.yaml"
+        ],
+        "shrunk_steps": 3
+      }
+    }
+  },
+  "C01": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/C01.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 1,
+    "stdout": {
+      "command": "graduate",
+      "status": "rejected_unconfirmed",
+      "data": {
+        "lead_id": "C01",
+        "disposition": "discarded",
+        "reason": "Discarded leads cannot graduate into regression tests."
+      }
+    }
+  },
+  "C02": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/C02.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 1,
+    "stdout": {
+      "command": "graduate",
+      "status": "rejected_unconfirmed",
+      "data": {
+        "lead_id": "C02",
+        "disposition": "discarded",
+        "reason": "Discarded leads cannot graduate into regression tests."
+      }
+    }
+  },
+  "F01": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/F01.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 1,
+    "stdout": {
+      "command": "graduate",
+      "status": "rejected_unconfirmed",
+      "data": {
+        "lead_id": "F01",
+        "disposition": "flaky_suspect",
+        "reason": "Only 3/3 Drone-confirmed verdicts may graduate."
+      }
+    }
+  },
+  "F02": {
+    "command": "assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/F02.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json",
+    "exit_code": 1,
+    "stdout": {
+      "command": "graduate",
+      "status": "rejected_unconfirmed",
+      "data": {
+        "lead_id": "F02",
+        "disposition": "flaky_suspect",
+        "reason": "Only 3/3 Drone-confirmed verdicts may graduate."
+      }
+    }
+  }
+}

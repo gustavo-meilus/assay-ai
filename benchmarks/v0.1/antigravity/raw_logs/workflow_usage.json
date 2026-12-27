@@ -1,0 +1,11 @@
+{
+  "source": "antigravity_run_workflow_tokens_used",
+  "conversation_id": "fd9f50a0-bc21-4e2c-8fb0-062a27d4a148",
+  "total_input": 124666,
+  "total_output": 27236,
+  "total_reasoning": "unverified",
+  "total_cache_read": 1523539,
+  "total_cache_write": "unverified",
+  "uncached_input_output": 151902,
+  "total_all_tokens": 1675441
+}

@@ -1,0 +1,26 @@
+{
+  "lead_id": "B10",
+  "oracle_id": "tier1.http_5xx",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/checkout/submit"
+      },
+      "expected_route": "/checkout/submit"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"pay-now\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

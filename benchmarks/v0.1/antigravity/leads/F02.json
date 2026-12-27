@@ -1,0 +1,18 @@
+{
+  "lead_id": "F02",
+  "oracle_id": "tier1.uncaught_js_error",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/flaky/js-race"
+      },
+      "expected_route": "/flaky/js-race"
+    }
+  ],
+  "run_id": "run-local"
+}

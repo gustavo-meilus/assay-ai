@@ -1,0 +1,34 @@
+{
+  "lead_id": "B13",
+  "oracle_id": "tier1.dead_control",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/modals/confirm-delete"
+      },
+      "expected_route": "/modals/confirm-delete"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"open-delete-modal\"]"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"confirm-delete-btn\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

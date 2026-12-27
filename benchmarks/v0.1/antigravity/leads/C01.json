@@ -1,0 +1,35 @@
+{
+  "lead_id": "C01",
+  "oracle_id": "tier2.min_order_guard",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/orders/new"
+      },
+      "expected_route": "/orders/new"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "fill",
+        "target": "[data-testid=\"order-amount-cents\"]",
+        "value": "2500"
+      },
+      "expected_route": null
+    },
+    {
+      "step_index": 2,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"submit-order\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

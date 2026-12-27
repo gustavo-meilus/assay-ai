@@ -60,10 +60,6 @@
       "expected_disposition": "confirmed",
       "mode": "runtime_browser",
       "route": "/ui/spinner-stall",
-      "evaluation_note": "DOM renders [data-testid=\"loading-spinner\"][role=\"status\"][aria-busy=\"true\"] and digest spinner_duration_ms=15000. Live assay browser daemon currently reports spinner_elapsed_ms=0; evaluate via assay oracle eval --capture or harness spinner-duration check.",
-      "expected_capture_telemetry": {
-        "spinner_elapsed_ms": 15000
-      },
       "steps": [
         { "step_index": 0, "action": { "kind": "open", "url": "/ui/spinner-stall" }, "expected_route": "/ui/spinner-stall" },
         { "step_index": 1, "action": { "kind": "click", "target": "[data-testid=\"load-report\"]" }, "expected_route": null }

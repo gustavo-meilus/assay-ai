@@ -1,0 +1,39 @@
+{
+  "lead_id": "B01",
+  "run_id": "run-local",
+  "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+  "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+  "original_steps": 2,
+  "shrunk_steps_count": 2,
+  "probes_used": 2,
+  "spinner_elapsed_ms": 0,
+  "counterfactual_regressed_on_pr": true,
+  "disposition": {
+    "disposition": "confirmed",
+    "lead_id": "B01",
+    "oracle_id": "tier1.dead_control",
+    "shrunk_steps": [
+      {
+        "step_index": 0,
+        "action": {
+          "kind": "open",
+          "url": "/ui/dead-cta"
+        },
+        "expected_route": "/ui/dead-cta"
+      },
+      {
+        "step_index": 1,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"start-trial-cta\"]"
+        },
+        "expected_route": null
+      }
+    ],
+    "replays_failed": 3,
+    "replays_total": 3,
+    "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+    "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+    "ledger_seq": 0
+  }
+}

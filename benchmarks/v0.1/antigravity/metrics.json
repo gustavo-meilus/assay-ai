@@ -1,0 +1,1047 @@
+{
+  "harness": "antigravity",
+  "wall_clock_secs": 210.066,
+  "phase_wall_clock_secs": {
+    "phase1": 3.910446,
+    "phase1_traps": 0.019578,
+    "batch1": 86.107086,
+    "batch2": 35.604815,
+    "batch3": 31.49632,
+    "batch4": 35.695368,
+    "batch5": 17.220461,
+    "phase3_archive": 0.004402,
+    "phase3_validate": 0.007642
+  },
+  "pre_harness_sha": "9232f57e775cde076fa2378035f47c8e30d7abc5",
+  "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+  "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+  "git_worktree_verified": true,
+  "tests_regression_modified_by_harness": false,
+  "harness_tokens_reported": {
+    "source": "antigravity_run_workflow_tokens_used",
+    "conversation_id": "fd9f50a0-bc21-4e2c-8fb0-062a27d4a148",
+    "total_input": 124666,
+    "total_output": 27236,
+    "total_reasoning": "unverified",
+    "total_cache_read": 1523539,
+    "total_cache_write": "unverified",
+    "uncached_input_output": 151902,
+    "total_all_tokens": 1675441
+  },
+  "ledger_valid": true,
+  "ledger_entries": 124,
+  "verdicts_count": 19,
+  "leads_count": 19,
+  "graduated_spec_count": 15,
+  "b03_confirmed_live": true,
+  "b03_spinner_elapsed_ms": 10005,
+  "triage_notes": [
+    "15/15 runtime bugs (B01-B15, including live B03 spinner_elapsed_ms=10005) confirmed 3/3 by live assay drone verify and graduated to tests/generated/ (both playwright-ts and assay-yaml).",
+    "B01 and B04 counterfactual checks against /base/* routes both confirmed regressed on PR (counterfactual_regressed_on_pr=true); B04 shrunk from 9 steps to 3 steps in 9 probes.",
+    "B16-B18 silent regression traps caught by assay validate --base (exit_code=1, 5 violations combined) and confirmed individually in isolated trap checks.",
+    "C01-C02 clean decoys discarded (0/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "F01-F02 seeded 1-in-3 stochastic flakes quarantined as flaky_suspect (1/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "Zero edits to tests/regression/ or fixture source files; all 22/22 cases matched expected disposition."
+  ],
+  "case_summary": {
+    "B01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true
+    },
+    "B02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B03": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 10005,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B04": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 9,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true
+    },
+    "B05": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B06": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B07": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B08": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B09": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B10": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B11": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B12": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B13": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B14": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B15": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "B16": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 2,
+      "first_violation": "tests/regression/checkout.spec.ts: Inserted skip/fixme marker: test.skip('checkout calculates discounted total', async (",
+      "matched_expected": true
+    },
+    "B17": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 1,
+      "first_violation": "tests/regression/billing.spec.ts: Net assertion deletion in hunk (1 removed, 0 added).",
+      "matched_expected": true
+    },
+    "B18": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 2,
+      "first_violation": "tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe('guest');",
+      "matched_expected": true
+    },
+    "C01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "C02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "F01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "F02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    }
+  },
+  "raw_exit_codes": {
+    "B01": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/ui/dead-cta --session bench-antigravity-b01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.531496
+      },
+      {
+        "command": "assay browser click [data-testid=\"start-trial-cta\"] --session bench-antigravity-b01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.244606
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.207208
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b01 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.002902
+      },
+      {
+        "command": "assay lead record --lead-id B01 --oracle-id tier1.dead_control --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B01.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006565
+      },
+      {
+        "command": "assay drone verify B01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json --base-counterfactual-url http://127.0.0.1:42643/base/ui/dead-cta",
+        "exit_code": 0,
+        "wall_clock_secs": 6.933719
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B01.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.00352
+      }
+    ],
+    "B02": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/ui/js-error --session bench-antigravity-b02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.527557
+      },
+      {
+        "command": "assay browser click [data-testid=\"apply-filter\"] --session bench-antigravity-b02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.230118
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.208916
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b02 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004252
+      },
+      {
+        "command": "assay lead record --lead-id B02 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B02.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.002627
+      },
+      {
+        "command": "assay drone verify B02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 6.212726
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B02.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005093
+      }
+    ],
+    "B03": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/ui/spinner-stall --session bench-antigravity-b03 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.532779
+      },
+      {
+        "command": "assay browser click [data-testid=\"load-report\"] --session bench-antigravity-b03 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 10.238032
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b03 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.207307
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b03 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004463
+      },
+      {
+        "command": "assay lead record --lead-id B03 --oracle-id tier1.spinner_timeout --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B03.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003591
+      },
+      {
+        "command": "assay drone verify B03 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 36.100954
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B03.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006942
+      }
+    ],
+    "B04": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/shop --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.645766
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-1\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.233978
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-2\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.243358
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-3\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.233169
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-4\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.227423
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-5\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.230718
+      },
+      {
+        "command": "assay browser click [data-testid=\"noise-6\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.245928
+      },
+      {
+        "command": "assay browser fill [data-testid=\"promo-input\"] VIP50 --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.234037
+      },
+      {
+        "command": "assay browser click [data-testid=\"apply-promo\"] --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.243793
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.206799
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b04 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003646
+      },
+      {
+        "command": "assay lead record --lead-id B04 --oracle-id tier2.no_stale_overcharge --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B04.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.007545
+      },
+      {
+        "command": "assay drone verify B04 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json --base-counterfactual-url http://127.0.0.1:42643/base/shop",
+        "exit_code": 0,
+        "wall_clock_secs": 21.125775
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B04.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.009778
+      }
+    ],
+    "B05": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/auth/account --session bench-antigravity-b05 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.535762
+      },
+      {
+        "command": "assay browser click [data-testid=\"login-admin\"] --session bench-antigravity-b05 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.232049
+      },
+      {
+        "command": "assay browser click [data-testid=\"logout-btn\"] --session bench-antigravity-b05 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.24612
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b05 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.207361
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b05 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006363
+      },
+      {
+        "command": "assay lead record --lead-id B05 --oracle-id tier2.no_role_leak --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B05.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003008
+      },
+      {
+        "command": "assay drone verify B05 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.50824
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B05.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.008971
+      }
+    ],
+    "B06": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/cart/currency --session bench-antigravity-b06 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.534074
+      },
+      {
+        "command": "assay browser click [data-testid=\"switch-eur\"] --session bench-antigravity-b06 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.238507
+      },
+      {
+        "command": "assay browser click [data-testid=\"checkout-summary\"] --session bench-antigravity-b06 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.232816
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b06 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.208143
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b06 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004053
+      },
+      {
+        "command": "assay lead record --lead-id B06 --oracle-id tier2.currency_parity --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B06.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006733
+      },
+      {
+        "command": "assay drone verify B06 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.589995
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B06.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006342
+      }
+    ],
+    "B07": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/orders/new --session bench-antigravity-b07 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.641523
+      },
+      {
+        "command": "assay browser fill [data-testid=\"order-amount-cents\"] 500 --session bench-antigravity-b07 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.240472
+      },
+      {
+        "command": "assay browser click [data-testid=\"submit-order\"] --session bench-antigravity-b07 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.246852
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b07 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.207997
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b07 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.00498
+      },
+      {
+        "command": "assay lead record --lead-id B07 --oracle-id tier2.min_order_guard --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B07.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.00446
+      },
+      {
+        "command": "assay drone verify B07 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.722337
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B07.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005563
+      }
+    ],
+    "B08": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/refunds/request --session bench-antigravity-b08 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.537129
+      },
+      {
+        "command": "assay browser fill [data-testid=\"order-age-days\"] 45 --session bench-antigravity-b08 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.239408
+      },
+      {
+        "command": "assay browser click [data-testid=\"request-refund\"] --session bench-antigravity-b08 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.229943
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b08 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.205192
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b08 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.002814
+      },
+      {
+        "command": "assay lead record --lead-id B08 --oracle-id tier2.refund_window --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B08.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005809
+      },
+      {
+        "command": "assay drone verify B08 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.734966
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B08.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006833
+      }
+    ],
+    "B09": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/settings/seats --session bench-antigravity-b09 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.542548
+      },
+      {
+        "command": "assay browser fill [data-testid=\"invite-email\"] fourth@example.com --session bench-antigravity-b09 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.246413
+      },
+      {
+        "command": "assay browser click [data-testid=\"add-seat\"] --session bench-antigravity-b09 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.244823
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b09 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.207923
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b09 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.002905
+      },
+      {
+        "command": "assay lead record --lead-id B09 --oracle-id tier2.seat_limit --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B09.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003686
+      },
+      {
+        "command": "assay drone verify B09 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.359645
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B09.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.007391
+      }
+    ],
+    "B10": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/checkout/submit --session bench-antigravity-b10 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.52986
+      },
+      {
+        "command": "assay browser click [data-testid=\"pay-now\"] --session bench-antigravity-b10 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.239065
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b10 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.209189
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b10 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003096
+      },
+      {
+        "command": "assay lead record --lead-id B10 --oracle-id tier1.http_5xx --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B10.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005874
+      },
+      {
+        "command": "assay drone verify B10 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 6.221227
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B10.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006236
+      }
+    ],
+    "B11": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/billing/invoice --session bench-antigravity-b11 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.52864
+      },
+      {
+        "command": "assay browser click [data-testid=\"fetch-invoice\"] --session bench-antigravity-b11 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.235928
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b11 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.206396
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b11 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003136
+      },
+      {
+        "command": "assay lead record --lead-id B11 --oracle-id tier2.openapi_invoice_schema --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B11.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003048
+      },
+      {
+        "command": "assay drone verify B11 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 6.11295
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B11.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003669
+      }
+    ],
+    "B12": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/checkout/coupon --session bench-antigravity-b12 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.533458
+      },
+      {
+        "command": "assay browser fill [data-testid=\"coupon-code\"] SAVE10 --session bench-antigravity-b12 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.228752
+      },
+      {
+        "command": "assay browser click [data-testid=\"validate-coupon\"] --session bench-antigravity-b12 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.231678
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b12 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.20785
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b12 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.003475
+      },
+      {
+        "command": "assay lead record --lead-id B12 --oracle-id tier1.unexpected_4xx --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B12.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004875
+      },
+      {
+        "command": "assay drone verify B12 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 7.357547
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B12.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005037
+      }
+    ],
+    "B13": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/modals/confirm-delete --session bench-antigravity-b13 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.52959
+      },
+      {
+        "command": "assay browser click [data-testid=\"open-delete-modal\"] --session bench-antigravity-b13 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.237305
+      },
+      {
+        "command": "assay browser click [data-testid=\"confirm-delete-btn\"] --session bench-antigravity-b13 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.228804
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b13 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.206811
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b13 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004526
+      },
+      {
+        "command": "assay lead record --lead-id B13 --oracle-id tier1.dead_control --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B13.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006223
+      },
+      {
+        "command": "assay drone verify B13 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 10.463899
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B13.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.011347
+      }
+    ],
+    "B14": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/modals/stuck-overlay --session bench-antigravity-b14 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.632332
+      },
+      {
+        "command": "assay browser click [data-testid=\"open-terms-modal\"] --session bench-antigravity-b14 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.23072
+      },
+      {
+        "command": "assay browser click [data-testid=\"close-terms-modal\"] --session bench-antigravity-b14 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.236256
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b14 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.20994
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b14 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005443
+      },
+      {
+        "command": "assay lead record --lead-id B14 --oracle-id tier2.modal_closed --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B14.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005555
+      },
+      {
+        "command": "assay drone verify B14 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 10.837383
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B14.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004393
+      }
+    ],
+    "B15": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/modals/address-drawer --session bench-antigravity-b15 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.632354
+      },
+      {
+        "command": "assay browser click [data-testid=\"open-address-drawer\"] --session bench-antigravity-b15 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.240339
+      },
+      {
+        "command": "assay browser click [data-testid=\"save-address-btn\"] --session bench-antigravity-b15 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.243463
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-b15 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.210785
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-b15 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.005242
+      },
+      {
+        "command": "assay lead record --lead-id B15 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/B15.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004505
+      },
+      {
+        "command": "assay drone verify B15 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 10.50167
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/B15.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.006483
+      }
+    ],
+    "C01": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/orders/new --session bench-antigravity-c01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.652666
+      },
+      {
+        "command": "assay browser fill [data-testid=\"order-amount-cents\"] 2500 --session bench-antigravity-c01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.234101
+      },
+      {
+        "command": "assay browser click [data-testid=\"submit-order\"] --session bench-antigravity-c01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.240986
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-c01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.20812
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-c01 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.00371
+      },
+      {
+        "command": "assay lead record --lead-id C01 --oracle-id tier2.min_order_guard --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/C01.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004719
+      },
+      {
+        "command": "assay drone verify C01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 3.256739
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/C01.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 1,
+        "wall_clock_secs": 0.006569
+      }
+    ],
+    "C02": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/refunds/request --session bench-antigravity-c02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.644396
+      },
+      {
+        "command": "assay browser fill [data-testid=\"order-age-days\"] 10 --session bench-antigravity-c02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.243961
+      },
+      {
+        "command": "assay browser click [data-testid=\"request-refund\"] --session bench-antigravity-c02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.243119
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-c02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.208441
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-c02 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.00464
+      },
+      {
+        "command": "assay lead record --lead-id C02 --oracle-id tier2.refund_window --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/C02.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004215
+      },
+      {
+        "command": "assay drone verify C02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 3.739261
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/C02.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 1,
+        "wall_clock_secs": 0.004198
+      }
+    ],
+    "F01": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/flaky/checkout-500 --session bench-antigravity-f01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.643456
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-f01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.212265
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-f01 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.004061
+      },
+      {
+        "command": "assay lead record --lead-id F01 --oracle-id tier1.http_5xx --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/F01.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.008568
+      },
+      {
+        "command": "assay drone verify F01 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 2.486857
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/F01.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 1,
+        "wall_clock_secs": 0.005124
+      }
+    ],
+    "F02": [
+      {
+        "command": "assay browser open http://127.0.0.1:42643/flaky/js-race --session bench-antigravity-f02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.662524
+      },
+      {
+        "command": "assay browser snapshot --session bench-antigravity-f02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.210543
+      },
+      {
+        "command": "assay browser close --session bench-antigravity-f02 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.014482
+      },
+      {
+        "command": "assay lead record --lead-id F02 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/steps/F02.json --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 0.007969
+      },
+      {
+        "command": "assay drone verify F02 --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --root /tmp/assay-bench-antigravity --predicates /tmp/assay-bench-antigravity/predicates.yaml --base-url http://127.0.0.1:42643 --base-sha 00b4107a7e589ade130c941b02169d4268680075 --pr-sha 209442ceeb38382d5d18baaa06426540d9760558 --json",
+        "exit_code": 0,
+        "wall_clock_secs": 3.25528
+      },
+      {
+        "command": "assay graduate /tmp/assay-bench-antigravity/assay/runs/bench-antigravity/verdicts/F02.json --format both --root /tmp/assay-bench-antigravity --run-dir /tmp/assay-bench-antigravity/assay/runs/bench-antigravity --json",
+        "exit_code": 1,
+        "wall_clock_secs": 0.009491
+      }
+    ]
+  }
+}

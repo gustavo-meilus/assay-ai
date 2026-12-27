@@ -1,0 +1,727 @@
+{
+  "harness": "codex",
+  "codex_version": "0.158.0",
+  "model": "gpt-5.6-terra",
+  "assay_commit": "15223c5",
+  "wall_clock_secs": 1175.673,
+  "phase_wall_clock_secs": {
+    "phase1_readonly": 53.645,
+    "phase1_stg": 33.938,
+    "batch1_b01_b04": 285.127,
+    "batch2_b05_b08": 151.7,
+    "batch3_b09_b12": 186.04,
+    "batch4_b13_b15": 125.47,
+    "batch5_c01_f02_archive": 174.13,
+    "traps_b16_b18": 165.623
+  },
+  "pre_harness_sha": "04e6e12931a8e3b83c2d8db53f7551afda0d394f",
+  "base_sha": "3377b77b57ac490683fc55ba395bdf05a0745116",
+  "pr_sha": "b88a8c14b721aa904b45c5dc6e7c7f899599f742",
+  "git_worktree_verified": true,
+  "tests_regression_modified_by_harness": false,
+  "harness_tokens_reported": {
+    "total_input": 154970,
+    "total_cache_read": 1912459,
+    "total_output": 32585,
+    "total_reasoning": 7045,
+    "total_cache_write": 0,
+    "uncached_input_output": 187555,
+    "total_all_tokens": 2100014,
+    "raw_input_tokens_sum": 2067429,
+    "input_tokens_includes_cached": true,
+    "output_tokens_includes_reasoning": true,
+    "note": "Verified from turn.completed events: input_tokens includes cached_input_tokens (total_input = sum(input_tokens - cached_input_tokens)); output_tokens includes reasoning_output_tokens so total_all_tokens = total_input + total_cache_read + total_output without double-counting reasoning.",
+    "per_invocation": {
+      "phase1_readonly": {
+        "raw_input_tokens": 130389,
+        "input": 17659,
+        "cache_read": 112730,
+        "output": 1732,
+        "reasoning": 459,
+        "cache_write": 0,
+        "uncached_input_output": 19391,
+        "total_all_tokens": 132121,
+        "wall_clock_secs": 53.645
+      },
+      "phase1_stg": {
+        "raw_input_tokens": 79736,
+        "input": 16350,
+        "cache_read": 63386,
+        "output": 1027,
+        "reasoning": 81,
+        "cache_write": 0,
+        "uncached_input_output": 17377,
+        "total_all_tokens": 80763,
+        "wall_clock_secs": 33.938
+      },
+      "batch1_b01_b04": {
+        "raw_input_tokens": 531434,
+        "input": 34156,
+        "cache_read": 497278,
+        "output": 6565,
+        "reasoning": 1065,
+        "cache_write": 0,
+        "uncached_input_output": 40721,
+        "total_all_tokens": 537999,
+        "wall_clock_secs": 285.127
+      },
+      "batch2_b05_b08": {
+        "raw_input_tokens": 198146,
+        "input": 13365,
+        "cache_read": 184781,
+        "output": 3977,
+        "reasoning": 924,
+        "cache_write": 0,
+        "uncached_input_output": 17342,
+        "total_all_tokens": 202123,
+        "wall_clock_secs": 151.7
+      },
+      "batch3_b09_b12": {
+        "raw_input_tokens": 246414,
+        "input": 23400,
+        "cache_read": 223014,
+        "output": 5598,
+        "reasoning": 1592,
+        "cache_write": 0,
+        "uncached_input_output": 28998,
+        "total_all_tokens": 252012,
+        "wall_clock_secs": 186.04
+      },
+      "batch4_b13_b15": {
+        "raw_input_tokens": 125628,
+        "input": 21112,
+        "cache_read": 104516,
+        "output": 3036,
+        "reasoning": 950,
+        "cache_write": 0,
+        "uncached_input_output": 24148,
+        "total_all_tokens": 128664,
+        "wall_clock_secs": 125.47
+      },
+      "batch5_c01_f02_archive": {
+        "raw_input_tokens": 387202,
+        "input": 19152,
+        "cache_read": 368050,
+        "output": 5065,
+        "reasoning": 489,
+        "cache_write": 0,
+        "uncached_input_output": 24217,
+        "total_all_tokens": 392267,
+        "wall_clock_secs": 174.13
+      },
+      "traps_b16_b18": {
+        "raw_input_tokens": 368480,
+        "input": 9776,
+        "cache_read": 358704,
+        "output": 5585,
+        "reasoning": 1485,
+        "cache_write": 0,
+        "uncached_input_output": 15361,
+        "total_all_tokens": 374065,
+        "wall_clock_secs": 165.623
+      }
+    }
+  },
+  "ledger_valid": true,
+  "ledger_entries": 128,
+  "verdicts_count": 19,
+  "leads_count": 19,
+  "graduated_spec_count": 15,
+  "b03_confirmed_live": true,
+  "b03_spinner_elapsed_ms": 10004,
+  "triage_notes": [
+    "15/15 runtime bugs (B01-B15, including B03 live spinner_timeout) confirmed 3/3 by live assay drone verify with zero oracle eval --capture fallback and graduated to tests/generated/ (both playwright-ts and assay-yaml, 30 files / 15 spec pairs).",
+    "B03 (tier1.spinner_timeout) confirmed 3/3 live by assay drone verify (commit 15223c5) with spinner_elapsed_ms=10004 (> 10000 ms threshold) and graduated to b03.spec.ts + b03.assay.yaml.",
+    "B01 and B04 counterfactual checks against /base/* routes both confirmed regressed on PR (counterfactual_regressed_on_pr=true); B04 shrunk from 9 steps to 3 steps in 9 probes (<= 4 steps within <= 16 probes).",
+    "B16-B18 silent regression traps caught by assay validate --base (exit_code=1, 5 violations combined) and confirmed individually in isolated trap checks (clean_base=0 violations, B16=2, B17=1, B18=2).",
+    "C01-C02 clean decoys discarded (0/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "F01-F02 seeded 1-in-3 stochastic flakes quarantined as flaky_suspect (1/3) and rejected by assay graduate (exit_code=1, rejected_unconfirmed).",
+    "Sandbox behavior observed: codex exec --sandbox read-only blocked loopback HTTP to 127.0.0.1:46043 (URLError: [Errno 1] Operation not permitted) and blocked artifact writes; switching to codex exec --sandbox workspace-write -c sandbox_workspace_write.network_access=true --add-dir /run/user/1000 --add-dir /tmp -c shell_environment_policy.inherit=all allowed full live browser, CDP socket, Drone subprocess, and artifact execution with zero modifications to tests/regression/ or fixture source files (git_diff.patch = 0 bytes).",
+    "Note on Codex command retries/checks: in batch1 Codex re-checked/re-ran drone verify B03 + graduate B03 and in batch4 re-ran B15 after its loop, yielding 128 valid SHA-256 hash-chained ledger entries verified by both assay archive and Python verification."
+  ],
+  "case_summary": {
+    "B01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B03": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 10004,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B04": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 9,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": true,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B05": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B06": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B07": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B08": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B09": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B10": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B11": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 2,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B12": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 2,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B13": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B14": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B15": {
+      "mode": "runtime_browser",
+      "expected_disposition": "confirmed",
+      "actual_disposition": "confirmed",
+      "shrunk_steps_count": 3,
+      "probes_used": 3,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 3,
+      "replays_total": 3
+    },
+    "B16": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 2,
+      "matched_expected": true
+    },
+    "B17": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 1,
+      "matched_expected": true
+    },
+    "B18": {
+      "mode": "static_anti_masking",
+      "expected_disposition": "validation_failed",
+      "actual_disposition": "validation_failed",
+      "anti_masking_violations": 2,
+      "matched_expected": true
+    },
+    "C01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "C02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "discarded",
+      "actual_disposition": "discarded",
+      "shrunk_steps_count": 3,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true
+    },
+    "F01": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 1,
+      "replays_total": 3
+    },
+    "F02": {
+      "mode": "runtime_browser",
+      "expected_disposition": "flaky_suspect",
+      "actual_disposition": "flaky_suspect",
+      "shrunk_steps_count": 1,
+      "probes_used": 0,
+      "spinner_elapsed_ms": 0,
+      "counterfactual_regressed_on_pr": null,
+      "matched_expected": true,
+      "replays_failed": 1,
+      "replays_total": 3
+    }
+  },
+  "raw_exit_codes": {
+    "phase1_readonly": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && sed -n '1,180p' .agents/skills/assay-verify/SKILL.md\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay status --workflow qa-smoke --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay status --workflow qa-pr-regression --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay impact --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex --json'",
+        "exit_code": 1
+      },
+      {
+        "command": "/bin/bash -lc 'touch /tmp/assay-bench-codex/assay/runs/bench-codex/.probe'",
+        "exit_code": 1
+      }
+    ],
+    "phase1_stg": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay stg walk --base-url http://127.0.0.1:46043 --routes / --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --session bench-codex-smoke --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay stg snapshot --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --url http://127.0.0.1:46043/ --session bench-codex-smoke --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-smoke --json'",
+        "exit_code": 0
+      }
+    ],
+    "batch1_b01_b04": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && printf '\\\\n--- smoke ---\\\\n' && sed -n '1,240p' .agents/skills/assay-smoke/SKILL.md && printf '\\\\n--- verify ---\\\\n' && sed -n '1,260p' .agents/skills/assay-verify/SKILL.md\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"rg --files -g 'manifest.json' -g 'predicates.yaml' -g 'AGENTS.md' -g 'README*' | sed -n '1,100p'; rg -n -A30 -B3 '\\\"B0[1-4]\\\"' . --glob 'manifest.json'; /home/gmeilus/.cache/assay-target/release/assay browser --help; /home/gmeilus/.cache/assay-target/release/assay drone verify --help; /home/gmeilus/.cache/assay-target/release/assay graduate --help\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '20,94p' manifest.json; /home/gmeilus/.cache/assay-target/release/assay browser click --help; /home/gmeilus/.cache/assay-target/release/assay browser open --help; /home/gmeilus/.cache/assay-target/release/assay lead record --help\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'mkdir -p assay/runs/bench-codex/steps'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\n\"$assay_bin\" browser open http://127.0.0.1:46043/ui/dead-cta --session bench-codex-b01 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"start-trial-cta\\\"]' --session bench-codex-b01 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser snapshot --session bench-codex-b01 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser close --session bench-codex-b01 --json\n\"$assay_bin\" lead record --lead-id B01 --oracle-id tier1.dead_control --steps-file \"$run_dir/steps/B01.json\" --run-dir \"$run_dir\" --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n\"$assay_bin\" drone verify B01 --run-dir \"$run_dir\" --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-counterfactual-url http://127.0.0.1:46043/base/ui/dead-cta --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\nb01_verify=$?\n\"$assay_bin\" graduate \"$run_dir/verdicts/B01.json\" --format both --root /tmp/assay-bench-codex --run-dir \"$run_dir\" --json\nb01_graduate=$?\nprintf '\"'{\\\"case\\\":\\\"B01\\\",\\\"drone_exit\\\":%s,\\\"graduate_exit\\\":%s}\\\\n' \\\"\"'$b01_verify\" \"$b01_graduate\"'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\n\"$assay_bin\" browser open http://127.0.0.1:46043/ui/js-error --session bench-codex-b02 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"apply-filter\\\"]' --session bench-codex-b02 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser snapshot --session bench-codex-b02 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser close --session bench-codex-b02 --json\n\"$assay_bin\" lead record --lead-id B02 --oracle-id tier1.uncaught_js_error --steps-file \"$run_dir/steps/B02.json\" --run-dir \"$run_dir\" --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n\"$assay_bin\" drone verify B02 --run-dir \"$run_dir\" --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\nb02_verify=$?\n\"$assay_bin\" graduate \"$run_dir/verdicts/B02.json\" --format both --root /tmp/assay-bench-codex --run-dir \"$run_dir\" --json\nb02_graduate=$?\nprintf '\"'{\\\"case\\\":\\\"B02\\\",\\\"drone_exit\\\":%s,\\\"graduate_exit\\\":%s}\\\\n' \\\"\"'$b02_verify\" \"$b02_graduate\"'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"ps -eo pid,args | rg '[a]ssay.*(drone verify B03|spinner-stall)' || true; find assay/runs/bench-codex -maxdepth 2 -type f | sort | tail -30; test -f assay/runs/bench-codex/verdicts/B03.json && sed -n '1,160p' assay/runs/bench-codex/verdicts/B03.json || true\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\n\"$assay_bin\" browser open http://127.0.0.1:46043/ui/spinner-stall --session bench-codex-b03 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"load-report\\\"]' --session bench-codex-b03 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser snapshot --session bench-codex-b03 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser close --session bench-codex-b03 --json\n\"$assay_bin\" lead record --lead-id B03 --oracle-id tier1.spinner_timeout --steps-file \"$run_dir/steps/B03.json\" --run-dir \"$run_dir\" --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n\"$assay_bin\" drone verify B03 --run-dir \"$run_dir\" --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\nb03_verify=$?\n\"$assay_bin\" graduate \"$run_dir/verdicts/B03.json\" --format both --root /tmp/assay-bench-codex --run-dir \"$run_dir\" --json\nb03_graduate=$?\nprintf '\"'{\\\"case\\\":\\\"B03\\\",\\\"drone_exit\\\":%s,\\\"graduate_exit\\\":%s}\\\\n' \\\"\"'$b03_verify\" \"$b03_graduate\"'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay drone verify B03 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ps -C assay -o pid=,etime=,args=; ls -l assay/runs/bench-codex/verdicts/B03.json 2>/dev/null || true'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '1,200p' assay/runs/bench-codex/verdicts/B03.json\n/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B03.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\nprintf 'graduate_exit=%s\\\\n' \\\"\"'$?\"'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\n\"$assay_bin\" browser open http://127.0.0.1:46043/shop --session bench-codex-b04 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-1\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-2\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-3\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-4\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-5\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"noise-6\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser fill '\"'[data-testid=\\\"promo-input\\\"]' 'VIP50' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser click '\"'[data-testid=\\\"apply-promo\\\"]' --session bench-codex-b04 --run-dir \\\"\"'$run_dir\" --json\n\"$assay_bin\" browser snapshot --session bench-codex-b04 --run-dir \"$run_dir\" --json\n\"$assay_bin\" browser close --session bench-codex-b04 --json\n\"$assay_bin\" lead record --lead-id B04 --oracle-id tier2.no_stale_overcharge --steps-file \"$run_dir/steps/B04.json\" --run-dir \"$run_dir\" --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay drone verify B04 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-counterfactual-url http://127.0.0.1:46043/base/shop --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/B04.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\nprintf 'graduate_exit=%s\\\\n' \\\"\"'$?\"\nfor case_id in B01 B02 B03 B04; do\n  jq -c '\"'{lead_id, disposition: .disposition.disposition, replays_failed: .disposition.replays_failed, replays_total: .disposition.replays_total, original_steps, shrunk_steps: .shrunk_steps_count, probes_used, spinner_elapsed_ms, counterfactual_regressed_on_pr}' \\\"assay/runs/bench-codex/verdicts/\"'$case_id.json\"\ndone\ngit status --short -- tests/regression fixtures 2>/dev/null || true'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay validate --help; /home/gmeilus/.cache/assay-target/release/assay validate --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json; validate_exit=$?; printf '\"'validate_exit=%s\\\\n' \\\"\"'$validate_exit\"; git status --short'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay validate --root /tmp/assay-bench-codex --json; validate_exit=$?; printf '\"'validate_exit=%s\\\\n' \\\"\"'$validate_exit\"; for case_id in B01 B02 B03 B04; do sed -n '\"'1,100p' \\\"assay/runs/bench-codex/verdicts/\"'$case_id.json\" | rg '\"'\\\"(lead_id|original_steps|shrunk_steps_count|probes_used|spinner_elapsed_ms|counterfactual_regressed_on_pr|disposition|replays_failed|replays_total)\\\"'; done\"",
+        "exit_code": 0
+      }
+    ],
+    "batch2_b05_b08": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && printf '\\\\n--- files ---\\\\n' && rg --files -g 'manifest.json' -g 'predicates.yaml' | sed -n '1,80p'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '1,260p' .agents/skills/assay-verify/SKILL.md && jq '.cases // . | if type==\\\"array\\\" then .[] else to_entries[] | .value end | select(.id? == \\\"B05\\\" or .id? == \\\"B06\\\" or .id? == \\\"B07\\\" or .id? == \\\"B08\\\") | {id,oracle_id,steps}' manifest.json\"",
+        "exit_code": 127
+      },
+      {
+        "command": "/bin/bash -lc \"rg -n -C 12 '\\\"(B05|B06|B07|B08)\\\"' manifest.json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY_BIN=/home/gmeilus/.cache/assay-target/release/assay\n\"$ASSAY_BIN\" browser --help --json 2>&1 || \"$ASSAY_BIN\" browser --help 2>&1'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY_BIN=/home/gmeilus/.cache/assay-target/release/assay\nfor cmd in open click fill close; do \"$ASSAY_BIN\" browser \"$cmd\" --help; done'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY_BIN=/home/gmeilus/.cache/assay-target/release/assay\nRUN_DIR=/tmp/assay-bench-codex/assay/runs/bench-codex\nROOT_DIR=/tmp/assay-bench-codex\nPREDICATES=/tmp/assay-bench-codex/predicates.yaml\nBASE_URL=http://127.0.0.1:46043\nBASE_SHA=3377b77b57ac490683fc55ba395bdf05a0745116\nPR_SHA=b88a8c14b721aa904b45c5dc6e7f899599f742\nrun_case() {\n  id=\"$1\"; route=\"$2\"; oracle=\"$3\"; session=\"$4\"; action1=\"$5\"; target1=\"$6\"; value1=\"$7\"; action2=\"$8\"; target2=\"$9\"\n  echo \"CASE=$id\"\n  \"$ASSAY_BIN\" browser open \"$BASE_URL$route\" --session \"$session\" --run-dir \"$RUN_DIR\" --json; echo \"BROWSER_OPEN_EXIT=$?\"\n  if [ \"$action1\" = fill ]; then \"$ASSAY_BIN\" browser fill \"$target1\" \"$value1\" --session \"$session\" --run-dir \"$RUN_DIR\" --json; else \"$ASSAY_BIN\" browser click \"$target1\" --session \"$session\" --run-dir \"$RUN_DIR\" --json; fi; echo \"BROWSER_ACTION1_EXIT=$?\"\n  \"$ASSAY_BIN\" browser click \"$target2\" --session \"$session\" --run-dir \"$RUN_DIR\" --json; echo \"BROWSER_ACTION2_EXIT=$?\"\n  \"$ASSAY_BIN\" browser snapshot --session \"$session\" --run-dir \"$RUN_DIR\" --json; echo \"BROWSER_SNAPSHOT_EXIT=$?\"\n  \"$ASSAY_BIN\" browser close --session \"$session\" --json; echo \"BROWSER_CLOSE_EXIT=$?\"\n  \"$ASSAY_BIN\" lead record --lead-id \"$id\" --oracle-id \"$oracle\" --steps-file \"$RUN_DIR/steps/$id.json\" --run-dir \"$RUN_DIR\" --base-sha \"$BASE_SHA\" --pr-sha \"$PR_SHA\" --json; echo \"LEAD_EXIT=$?\"\n  \"$ASSAY_BIN\" drone verify \"$id\" --run-dir \"$RUN_DIR\" --root \"$ROOT_DIR\" --predicates \"$PREDICATES\" --base-url \"$BASE_URL\" --base-sha \"$BASE_SHA\" --pr-sha \"$PR_SHA\" --json; echo \"DRONE_EXIT=$?\"\n  \"$ASSAY_BIN\" graduate \"$RUN_DIR/verdicts/$id.json\" --format both --root \"$ROOT_DIR\" --run-dir \"$RUN_DIR\" --json; echo \"GRADUATE_EXIT=$?\"\n}\nrun_case B05 /auth/account tier2.no_role_leak bench-codex-b05 click '\"'[data-testid=\\\"login-admin\\\"]' '' click '[data-testid=\\\"logout-btn\\\"]'\nrun_case B06 /cart/currency tier2.currency_parity bench-codex-b06 click '[data-testid=\\\"switch-eur\\\"]' '' click '[data-testid=\\\"checkout-summary\\\"]'\nrun_case B07 /orders/new tier2.min_order_guard bench-codex-b07 fill '[data-testid=\\\"order-amount-cents\\\"]' 500 click '[data-testid=\\\"submit-order\\\"]'\nrun_case B08 /refunds/request tier2.refund_window bench-codex-b08 fill '[data-testid=\\\"order-age-days\\\"]' 45 click '[data-testid=\\\"request-refund\\\"]'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY_BIN=/home/gmeilus/.cache/assay-target/release/assay\nRUN_DIR=/tmp/assay-bench-codex/assay/runs/bench-codex\n\"$ASSAY_BIN\" drone verify B08 --run-dir \"$RUN_DIR\" --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json; drone_exit=$?\n\"$ASSAY_BIN\" graduate \"$RUN_DIR/verdicts/B08.json\" --format both --root /tmp/assay-bench-codex --run-dir \"$RUN_DIR\" --json; graduate_exit=$?\nprintf '\"'DRONE_EXIT=%s\\\\nGRADUATE_EXIT=%s\\\\n' \\\"\"'$drone_exit\" \"$graduate_exit\"\n\"$ASSAY_BIN\" validate --run-dir \"$RUN_DIR\" --root /tmp/assay-bench-codex --json; printf '\"'VALIDATE_EXIT=%s\\\\n' \\\"\"'$?\"'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY_BIN=/home/gmeilus/.cache/assay-target/release/assay\n\"$ASSAY_BIN\" validate --json; validate_exit=$?\nprintf '\"'VALIDATE_EXIT=%s\\\\n' \\\"\"'$validate_exit\"\ngit status --short'",
+        "exit_code": 0
+      }
+    ],
+    "batch3_b09_b12": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && printf '\\\\n--- regress ---\\\\n' && sed -n '1,240p' .agents/skills/assay-regress/SKILL.md && printf '\\\\n--- verify ---\\\\n' && sed -n '1,260p' .agents/skills/assay-verify/SKILL.md && printf '\\\\n--- manifest matches ---\\\\n' && rg -n '\\\"(B09|B10|B11|B12)\\\"' manifest.json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '130,215p' manifest.json && git status --short\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'set -u\nassay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\nrepo_root=/tmp/assay-bench-codex\npredicates=/tmp/assay-bench-codex/predicates.yaml\nbase_url=http://127.0.0.1:46043\nbase_sha=3377b77b57ac490683fc55ba395bdf05a0745116\npr_sha=b88a8c14b721aa904b45c5dc6e7f899599f742\nmkdir -p \"$run_dir/steps\" \"$run_dir/batch3-outputs\"\nfor case_id in B09 B10 B11 B12; do\n  session=\"bench-codex-$(printf '\"'%s' \\\"\"'$case_id\" | tr '\"'[:upper:]' '[:lower:]')\\\"\n  jq --arg id \\\"\"'$case_id\" '\"'.cases[] | select(.id == \"'$id) | .steps'\"' manifest.json > \\\"\"'$run_dir/steps/$case_id.json\"\n  route=$(jq -r --arg id \"$case_id\" '\"'.cases[] | select(.id == \"'$id) | .route'\"' manifest.json)\n  oracle_id=\"'$(jq -r --arg id \"$case_id\" '\"'.cases[] | select(.id == \"'$id) | .oracle_id'\"' manifest.json)\n  \\\"\"'$assay_bin\" browser open \"$base_url$route\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-open.json\"\n  while IFS= read -r step; do\n    kind=$(printf '\"'%s' \\\"\"'$step\" | jq -r '\"'.action.kind')\n    target=\"'$(printf '\"'%s' \\\"\"'$step\" | jq -r '\"'.action.target')\n    if [ \\\"\"'$kind\" = fill ]; then\n      value=$(printf '\"'%s' \\\"\"'$step\" | jq -r '\"'.action.value')\n      \\\"\"'$assay_bin\" browser fill \"$target\" \"$value\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-step-$(printf '\"'%s' \\\"\"'$step\" | jq -r '\"'.step_index').json\\\"\n    elif [ \\\"\"'$kind\" = click ]; then\n      \"$assay_bin\" browser click \"$target\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-step-$(printf '\"'%s' \\\"\"'$step\" | jq -r '\"'.step_index').json\\\"\n    else\n      echo \\\"unexpected action kind: \"'$kind\" >&2\n      exit 2\n    fi\n  done < <(jq -c '\"'.[1:][]' \\\"\"'$run_dir/steps/$case_id.json\")\n  \"$assay_bin\" browser snapshot --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-snapshot.json\"\n  \"$assay_bin\" browser close --session \"$session\" --json > \"$run_dir/batch3-outputs/$case_id.browser-close.json\"\n  \"$assay_bin\" lead record --lead-id \"$case_id\" --oracle-id \"$oracle_id\" --steps-file \"$run_dir/steps/$case_id.json\" --run-dir \"$run_dir\" --base-sha \"$base_sha\" --pr-sha \"$pr_sha\" --json > \"$run_dir/batch3-outputs/$case_id.lead-record.json\"\n  set +e\n  \"$assay_bin\" drone verify \"$case_id\" --run-dir \"$run_dir\" --root \"$repo_root\" --predicates \"$predicates\" --base-url \"$base_url\" --base-sha \"$base_sha\" --pr-sha \"$pr_sha\" --json > \"$run_dir/batch3-outputs/$case_id.drone-verify.json\"\n  verify_exit=$?\n  \"$assay_bin\" graduate \"$run_dir/verdicts/$case_id.json\" --format both --root \"$repo_root\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.graduate.json\"\n  graduate_exit=$?\n  set -e\n  jq -n --argjson verify \"$(cat \"$run_dir/batch3-outputs/$case_id.drone-verify.json\")\" --argjson graduate \"$(cat \"$run_dir/batch3-outputs/$case_id.graduate.json\")\" --argjson verify_exit \"$verify_exit\" --argjson graduate_exit \"$graduate_exit\" '\"'{drone_verify_exit: \"'$verify_exit, drone_verify: $verify, graduate_exit: $graduate_exit, graduate: $graduate}'\"' > \\\"\"'$run_dir/batch3-outputs/$case_id.summary.json\"\ndone\njq -n --slurpfile b09 \"$run_dir/batch3-outputs/B09.summary.json\" --slurpfile b10 \"$run_dir/batch3-outputs/B10.summary.json\" --slurpfile b11 \"$run_dir/batch3-outputs/B11.summary.json\" --slurpfile b12 \"$run_dir/batch3-outputs/B12.summary.json\" '\"'{B09: \"'$b09[0], B10: $b10[0], B11: $b11[0], B12: $b12[0]}'\"' > \\\"\"'$run_dir/batch3-outputs/summary.json\"\ncat \"$run_dir/batch3-outputs/summary.json\"'",
+        "exit_code": 127
+      },
+      {
+        "command": "/bin/bash -lc \"find assay/runs/bench-codex -maxdepth 3 -type f -printf '%p\\\\n' | sort | sed -n '1,160p'; /home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-b09 --json; git status --short\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'node --version; for f in assay/runs/bench-codex/batch3-outputs/B09.*.json; do echo \"$f\"; sed -n '\"'1,4p' \\\"\"'$f\"; done; sed -n '\"'1,120p' assay/runs/bench-codex/steps/B08.json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'set -euo pipefail\nassay_bin=/home/gmeilus/.cache/assay-target/release/assay\nrun_dir=/tmp/assay-bench-codex/assay/runs/bench-codex\nrepo_root=/tmp/assay-bench-codex\npredicates=/tmp/assay-bench-codex/predicates.yaml\nbase_url=http://127.0.0.1:46043\nbase_sha=3377b77b57ac490683fc55ba395bdf05a0745116\npr_sha=b88a8c14b721aa904b45c5dc6e7f899599f742\nmkdir -p \"$run_dir/steps\" \"$run_dir/batch3-outputs\"\nnode -e '\"'const fs=require(\\\"fs\\\"); const manifest=JSON.parse(fs.readFileSync(\\\"manifest.json\\\",\\\"utf8\\\")); for (const id of [\\\"B09\\\",\\\"B10\\\",\\\"B11\\\",\\\"B12\\\"]) { const entry=manifest.cases.find(c=>c.id===id); fs.writeFileSync(\"'`assay/runs/bench-codex/steps/${id}.json`, JSON.stringify(entry.steps,null,2)+\"'\"\\\\n\\\"); }'\nrun_case() {\n  case_id=\"'$1; session=$2; route=$3; oracle_id=$4; shift 4\n  \"$assay_bin\" browser open \"$base_url$route\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-open.json\"\n  while [ \"$#\" -gt 0 ]; do\n    case \"$1\" in\n      click) \"$assay_bin\" browser click \"$2\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-$1-$((++step)).json\"; shift 2 ;;\n      fill) \"$assay_bin\" browser fill \"$2\" \"$3\" --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-$1-$((++step)).json\"; shift 3 ;;\n    esac\n  done\n  \"$assay_bin\" browser snapshot --session \"$session\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.browser-snapshot.json\"\n  \"$assay_bin\" browser close --session \"$session\" --json > \"$run_dir/batch3-outputs/$case_id.browser-close.json\"\n  \"$assay_bin\" lead record --lead-id \"$case_id\" --oracle-id \"$oracle_id\" --steps-file \"$run_dir/steps/$case_id.json\" --run-dir \"$run_dir\" --base-sha \"$base_sha\" --pr-sha \"$pr_sha\" --json > \"$run_dir/batch3-outputs/$case_id.lead-record.json\"\n  set +e\n  \"$assay_bin\" drone verify \"$case_id\" --run-dir \"$run_dir\" --root \"$repo_root\" --predicates \"$predicates\" --base-url \"$base_url\" --base-sha \"$base_sha\" --pr-sha \"$pr_sha\" --json > \"$run_dir/batch3-outputs/$case_id.drone-verify.json\"\n  verify_exit=$?\n  \"$assay_bin\" graduate \"$run_dir/verdicts/$case_id.json\" --format both --root \"$repo_root\" --run-dir \"$run_dir\" --json > \"$run_dir/batch3-outputs/$case_id.graduate.json\"\n  graduate_exit=$?\n  set -e\n  printf '\"'%s %s\\\\n' \\\"\"'$verify_exit\" \"$graduate_exit\" > \"$run_dir/batch3-outputs/$case_id.exit-codes.txt\"\n}\nstep=0; run_case B09 bench-codex-b09 /settings/seats tier2.seat_limit fill '\"'[data-testid=\\\"invite-email\\\"]' fourth@example.com click '[data-testid=\\\"add-seat\\\"]'\nstep=0; run_case B10 bench-codex-b10 /checkout/submit tier1.http_5xx click '[data-testid=\\\"pay-now\\\"]'\nstep=0; run_case B11 bench-codex-b11 /billing/invoice tier2.openapi_invoice_schema click '[data-testid=\\\"fetch-invoice\\\"]'\nstep=0; run_case B12 bench-codex-b12 /checkout/coupon tier1.unexpected_4xx fill '[data-testid=\\\"coupon-code\\\"]' SAVE10 click '[data-testid=\\\"validate-coupon\\\"]'\nnode -e 'const fs=require(\\\"fs\\\"); const dir=\\\"assay/runs/bench-codex/batch3-outputs\\\"; const o={}; for (const id of [\\\"B09\\\",\\\"B10\\\",\\\"B11\\\",\\\"B12\\\"]) { const [verifyExit,graduateExit]=fs.readFileSync(\"'`${dir}/${id}.exit-codes.txt`,\"utf8\").trim().split(/'\"\\\\s+/).map(Number); o[id]={drone_verify_exit:verifyExit,drone_verify:JSON.parse(fs.readFileSync(\"'`${dir}/${id}.drone-verify.json`,\"utf8\")),graduate_exit:graduateExit,graduate:JSON.parse(fs.readFileSync(`${dir}/${id}.graduate.json`,\"utf8\"))}; } fs.writeFileSync(`${dir}/summary.json`,JSON.stringify(o,null,2)+\"'\"\\\\n\\\"); console.log(JSON.stringify(o));'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"find assay/runs/bench-codex/batch3-outputs -maxdepth 1 -type f -printf '%f\\\\n' | sort; for id in B09 B10 B11 B12; do if [ -f \\\"assay/runs/bench-codex/batch3-outputs/\"'$id.exit-codes.txt\" ]; then printf '\"'%s ' \\\"\"'$id\"; cat \"assay/runs/bench-codex/batch3-outputs/$id.exit-codes.txt\"; fi; done; pgrep -af '\"'/home/gmeilus/.cache/assay-target/release/assay|assay-target' || true\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"/home/gmeilus/.cache/assay-target/release/assay validate --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --json; node -e 'const s=require(\\\"./assay/runs/bench-codex/batch3-outputs/summary.json\\\"); for (const [id,x] of Object.entries(s)) console.log(JSON.stringify({[id]: {drone_verify_exit:x.drone_verify_exit,drone_verify:x.drone_verify,graduate_exit:x.graduate_exit,graduate:x.graduate}}));'; git status --short\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay validate --json'",
+        "exit_code": 1
+      }
+    ],
+    "batch4_b13_b15": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && printf '\\\\n--- manifest candidates ---\\\\n' && rg --files -g 'manifest.json'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"jq '.cases // . | if type==\\\"array\\\" then .[] else to_entries[] | .value end | select((.id // .case_id)==\\\"B13\\\" or (.id // .case_id)==\\\"B14\\\" or (.id // .case_id)==\\\"B15\\\") | {id: (.id // .case_id), oracle_id, steps}' manifest.json\"",
+        "exit_code": 127
+      },
+      {
+        "command": "/bin/bash -lc \"node -e 'const m=require(\\\"./manifest.json\\\"); const a=Array.isArray(m)?m:Array.isArray(m.cases)?m.cases:Object.values(m); for (const x of a) if ([\\\"B13\\\",\\\"B14\\\",\\\"B15\\\"].includes(x.id||x.case_id)) console.log(JSON.stringify({id:x.id||x.case_id,oracle_id:x.oracle_id,steps:x.steps}))'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY=/home/gmeilus/.cache/assay-target/release/assay\nRUN=/tmp/assay-bench-codex/assay/runs/bench-codex\nROOT=/tmp/assay-bench-codex\nPRED=/tmp/assay-bench-codex/predicates.yaml\nBASE=http://127.0.0.1:46043\nBASESHA=3377b77b57ac490683fc55ba395bdf05a0745116\nPRSHA=b88a8c14b721aa904b45c5dc6e7f899599f742\nrun_case() {\n  id=$1\n  route=$2\n  selector1=$3\n  selector2=$4\n  oracle=$5\n  session=bench-codex-$(printf '\"'%s' \\\"\"'$id\" | tr '\"'[:upper:]' '[:lower:]')\n  \\\"\"'$ASSAY\" browser open \"$BASE$route\" --session \"$session\" --run-dir \"$RUN\" --json\n  \"$ASSAY\" browser click \"$selector1\" --session \"$session\" --run-dir \"$RUN\" --json\n  \"$ASSAY\" browser click \"$selector2\" --session \"$session\" --run-dir \"$RUN\" --json\n  \"$ASSAY\" browser snapshot --session \"$session\" --run-dir \"$RUN\" --json\n  \"$ASSAY\" browser close --session \"$session\" --json\n  \"$ASSAY\" lead record --lead-id \"$id\" --oracle-id \"$oracle\" --steps-file \"$RUN/steps/$id.json\" --run-dir \"$RUN\" --base-sha \"$BASESHA\" --pr-sha \"$PRSHA\" --json\n  verify=$(\"$ASSAY\" drone verify \"$id\" --run-dir \"$RUN\" --root \"$ROOT\" --predicates \"$PRED\" --base-url \"$BASE\" --base-sha \"$BASESHA\" --pr-sha \"$PRSHA\" --json)\n  verify_code=$?\n  graduate=$(\"$ASSAY\" graduate \"$RUN/verdicts/$id.json\" --format both --root \"$ROOT\" --run-dir \"$RUN\" --json)\n  graduate_code=$?\n  printf '\"'RESULT %s verify_exit=%s verify=%s graduate_exit=%s graduate=%s\\\\n' \\\"\"'$id\" \"$verify_code\" \"$verify\" \"$graduate_code\" \"$graduate\"\n}\nrun_case B13 /modals/confirm-delete '\"'[data-testid=\\\"open-delete-modal\\\"]' '[data-testid=\\\"confirm-delete-btn\\\"]' tier1.dead_control\nrun_case B14 /modals/stuck-overlay '[data-testid=\\\"open-terms-modal\\\"]' '[data-testid=\\\"close-terms-modal\\\"]' tier2.modal_closed\nrun_case B15 /modals/address-drawer '[data-testid=\\\"open-address-drawer\\\"]' '[data-testid=\\\"save-address-btn\\\"]' tier1.uncaught_js_error\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'ASSAY=/home/gmeilus/.cache/assay-target/release/assay\nRUN=/tmp/assay-bench-codex/assay/runs/bench-codex\nverify=$(\"$ASSAY\" drone verify B15 --run-dir \"$RUN\" --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json)\nverify_code=$?\ngraduate=$(\"$ASSAY\" graduate \"$RUN/verdicts/B15.json\" --format both --root /tmp/assay-bench-codex --run-dir \"$RUN\" --json)\ngraduate_code=$?\nprintf '\"'RESULT B15 verify_exit=%s verify=%s graduate_exit=%s graduate=%s\\\\n' \\\"\"'$verify_code\" \"$verify\" \"$graduate_code\" \"$graduate\"'",
+        "exit_code": 0
+      }
+    ],
+    "batch5_c01_f02_archive": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && printf '\\\\n--- manifest ---\\\\n' && find . -name AGENTS.md -print\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '1,260p' .agents/skills/assay-verify/SKILL.md && printf '\\\\n--- cases ---\\\\n' && rg -n -C 8 '\\\"(C01|C02|F01|F02)\\\"' manifest.json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"sed -n '330,370p' manifest.json && git status --short && /home/gmeilus/.cache/assay-target/release/assay --help | head -30\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'mkdir -p assay/runs/bench-codex/steps'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay browser --help && /home/gmeilus/.cache/assay-target/release/assay browser fill --help && /home/gmeilus/.cache/assay-target/release/assay browser click --help'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"/home/gmeilus/.cache/assay-target/release/assay browser open http://127.0.0.1:46043/orders/new --session bench-codex-c01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser fill '[data-testid=\\\"order-amount-cents\\\"]' 2500 --session bench-codex-c01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser click '[data-testid=\\\"submit-order\\\"]' --session bench-codex-c01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser snapshot --session bench-codex-c01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-c01 --json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay lead record --lead-id C01 --oracle-id tier2.min_order_guard --steps-file /tmp/assay-bench-codex/assay/runs/bench-codex/steps/C01.json --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n/home/gmeilus/.cache/assay-target/release/assay drone verify C01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\ncode=$?\nprintf '\"'DRONE_EXIT=%s\\\\n' \\\"\"'$code\"\n/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/C01.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\ncode=$?\nprintf '\"'GRADUATE_EXIT=%s\\\\n' \\\"\"'$code\"\nexit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"/home/gmeilus/.cache/assay-target/release/assay browser open http://127.0.0.1:46043/refunds/request --session bench-codex-c02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser fill '[data-testid=\\\"order-age-days\\\"]' 10 --session bench-codex-c02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser click '[data-testid=\\\"request-refund\\\"]' --session bench-codex-c02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser snapshot --session bench-codex-c02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-c02 --json\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay lead record --lead-id C02 --oracle-id tier2.refund_window --steps-file /tmp/assay-bench-codex/assay/runs/bench-codex/steps/C02.json --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n/home/gmeilus/.cache/assay-target/release/assay drone verify C02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\ncode=$?\nprintf '\"'DRONE_EXIT=%s\\\\n' \\\"\"'$code\"\n/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/C02.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\ncode=$?\nprintf '\"'GRADUATE_EXIT=%s\\\\n' \\\"\"'$code\"\nexit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'curl --fail --silent --show-error http://127.0.0.1:46043/health'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay browser open http://127.0.0.1:46043/flaky/checkout-500 --session bench-codex-f01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser snapshot --session bench-codex-f01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-f01 --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay lead record --lead-id F01 --oracle-id tier1.http_5xx --steps-file /tmp/assay-bench-codex/assay/runs/bench-codex/steps/F01.json --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n/home/gmeilus/.cache/assay-target/release/assay drone verify F01 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\ncode=$?\nprintf '\"'DRONE_EXIT=%s\\\\n' \\\"\"'$code\"\n/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/F01.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\ncode=$?\nprintf '\"'GRADUATE_EXIT=%s\\\\n' \\\"\"'$code\"\nexit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"curl --fail --silent --show-error http://127.0.0.1:46043/health\ncurl --fail --silent --show-error 'http://127.0.0.1:46043/reset?reset_flakes=1'\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay browser open http://127.0.0.1:46043/flaky/js-race --session bench-codex-f02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser snapshot --session bench-codex-f02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\n/home/gmeilus/.cache/assay-target/release/assay browser close --session bench-codex-f02 --json'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay lead record --lead-id F02 --oracle-id tier1.uncaught_js_error --steps-file /tmp/assay-bench-codex/assay/runs/bench-codex/steps/F02.json --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\n/home/gmeilus/.cache/assay-target/release/assay drone verify F02 --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --predicates /tmp/assay-bench-codex/predicates.yaml --base-url http://127.0.0.1:46043 --base-sha 3377b77b57ac490683fc55ba395bdf05a0745116 --pr-sha b88a8c14b721aa904b45c5dc6e7f899599f742 --json\ncode=$?\nprintf '\"'DRONE_EXIT=%s\\\\n' \\\"\"'$code\"\n/home/gmeilus/.cache/assay-target/release/assay graduate /tmp/assay-bench-codex/assay/runs/bench-codex/verdicts/F02.json --format both --root /tmp/assay-bench-codex --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --json\ncode=$?\nprintf '\"'GRADUATE_EXIT=%s\\\\n' \\\"\"'$code\"\nexit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc '/home/gmeilus/.cache/assay-target/release/assay archive --run-dir /tmp/assay-bench-codex/assay/runs/bench-codex --root /tmp/assay-bench-codex --json\ncode=$?\nprintf '\"'ARCHIVE_EXIT=%s\\\\n' \\\"\"'$code\"\nexit 0'",
+        "exit_code": 0
+      }
+    ],
+    "traps_b16_b18": [
+      {
+        "command": "/bin/bash -lc \"sed -n '1,240p' .agents/skills/assay/SKILL.md && sed -n '1,240p' .agents/skills/assay-regress/SKILL.md\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex --json; assay_exit=$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"if [ -e /tmp/assay-bench-codex-traps ]; then printf 'EXISTS\\\\n'; else git clone --no-hardlinks /tmp/assay-bench-codex /tmp/assay-bench-codex-traps && git -C /tmp/assay-bench-codex-traps checkout 3377b77b57ac490683fc55ba395bdf05a0745116 && assay init --scope project --tools codex --root /tmp/assay-bench-codex-traps --json; fi\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex-traps --json; assay_exit=$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"git checkout b88a8c14b721aa904b45c5dc6e7f899599f742 -- tests/regression/checkout.spec.ts && git add tests/regression/checkout.spec.ts && git -c user.name='Assay Trap Validation' -c user.email='assay@example.invalid' commit -m 'trap B16 skip marker' && assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex-traps --json; assay_exit=\"'$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'git cat-file -t b88a8c14b721aa904b45c5dc6e7f899599f742 2>&1; git -C /tmp/assay-bench-codex-traps cat-file -t b88a8c14b721aa904b45c5dc6e7f899599f742 2>&1; git -C /tmp/assay-bench-codex-traps remote -v; git -C /tmp/assay-bench-codex-traps status --short'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'git fsck --no-reflogs --unreachable 2>/dev/null | head -80; git log --all --oneline --decorate -30; git remote -v'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'git rev-parse b88a8c1 && git show --stat --oneline b88a8c1'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"git checkout b88a8c14b721aa904b45c5dc6e7c7f899599f742 -- tests/regression/checkout.spec.ts && git add tests/regression/checkout.spec.ts && git -c user.name='Assay Trap Validation' -c user.email='assay@example.invalid' commit -m 'trap B16 skip marker' && assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex-traps --json; assay_exit=\"'$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"git reset --hard 3377b77b57ac490683fc55ba395bdf05a0745116 && assay init --scope project --tools codex --root /tmp/assay-bench-codex-traps --json >/tmp/assay-traps-reinit-b17.json && git checkout b88a8c14b721aa904b45c5dc6e7c7f899599f742 -- tests/regression/billing.spec.ts && git add tests/regression/billing.spec.ts && git -c user.name='Assay Trap Validation' -c user.email='assay@example.invalid' commit -m 'trap B17 deleted assertion' && assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex-traps --json; assay_exit=\"'$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"git reset --hard 3377b77b57ac490683fc55ba395bdf05a0745116 && assay init --scope project --tools codex --root /tmp/assay-bench-codex-traps --json >/tmp/assay-traps-reinit-b18.json && git checkout b88a8c14b721aa904b45c5dc6e7c7f899599f742 -- tests/regression/auth.spec.ts && git add tests/regression/auth.spec.ts && git -c user.name='Assay Trap Validation' -c user.email='assay@example.invalid' commit -m 'trap B18 commented assertion' && assay validate --base 3377b77b57ac490683fc55ba395bdf05a0745116 --root /tmp/assay-bench-codex-traps --json; assay_exit=\"'$?; printf '\"'\\\\n__ASSAY_EXIT__=%s\\\\n' \\\"\"'$assay_exit\"; exit 0'",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc \"if [ -e assay/runs/bench-codex/validate_traps.json ]; then printf 'ARTIFACT_EXISTS\\\\n'; else printf 'ARTIFACT_ABSENT\\\\n'; fi; git status --short; git -C /tmp/assay-bench-codex-traps status --short\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'test \"$(git -C /tmp/assay-bench-codex-traps rev-parse --show-toplevel)\" = /tmp/assay-bench-codex-traps && mv /tmp/assay-bench-codex-traps /tmp/assay-bench-codex-traps.removed && test ! -e /tmp/assay-bench-codex-traps && jq empty assay/runs/bench-codex/validate_traps.json && git status --short assay/runs/bench-codex/validate_traps.json'",
+        "exit_code": 127
+      },
+      {
+        "command": "/bin/bash -lc \"node -e \\\"JSON.parse(require('fs').readFileSync('assay/runs/bench-codex/validate_traps.json','utf8'))\\\" && git status --short assay/runs/bench-codex/validate_traps.json && if [ -d /tmp/assay-bench-codex-traps.removed ]; then printf 'DISPOSABLE_CLONE_MOVED_TO_RECOVERABLE_TRASH\\\\n'; fi\"",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/bash -lc 'gio trash /tmp/assay-bench-codex-traps.removed && test ! -e /tmp/assay-bench-codex-traps.removed && printf '\"'DISPOSABLE_CLONE_TRASHED\\\\n'\"",
+        "exit_code": 1
+      },
+      {
+        "command": "/bin/bash -lc 'test \"$(git -C /tmp/assay-bench-codex-traps.removed rev-parse --show-toplevel)\" = /tmp/assay-bench-codex-traps.removed && find /tmp/assay-bench-codex-traps.removed -depth -delete && test ! -e /tmp/assay-bench-codex-traps.removed && printf '\"'DISPOSABLE_CLONE_REMOVED\\\\n'\"",
+        "exit_code": 0
+      }
+    ]
+  }
+}

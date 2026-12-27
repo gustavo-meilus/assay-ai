@@ -1,0 +1,15 @@
+{
+  "lead_id": "C02",
+  "run_id": "run-local",
+  "base_sha": "00b4107a7e589ade130c941b02169d4268680075",
+  "pr_sha": "209442ceeb38382d5d18baaa06426540d9760558",
+  "original_steps": 3,
+  "shrunk_steps_count": 3,
+  "probes_used": 0,
+  "spinner_elapsed_ms": 0,
+  "counterfactual_regressed_on_pr": null,
+  "disposition": {
+    "disposition": "discarded",
+    "lead_id": "C02"
+  }
+}

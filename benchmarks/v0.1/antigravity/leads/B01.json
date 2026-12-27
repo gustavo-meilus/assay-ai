@@ -1,0 +1,26 @@
+{
+  "lead_id": "B01",
+  "oracle_id": "tier1.dead_control",
+  "status": "UNVERIFIED_LEAD",
+  "ledger_seq": 0,
+  "artifact_path": "artifacts/snap-0.yaml",
+  "steps": [
+    {
+      "step_index": 0,
+      "action": {
+        "kind": "open",
+        "url": "/ui/dead-cta"
+      },
+      "expected_route": "/ui/dead-cta"
+    },
+    {
+      "step_index": 1,
+      "action": {
+        "kind": "click",
+        "target": "[data-testid=\"start-trial-cta\"]"
+      },
+      "expected_route": null
+    }
+  ],
+  "run_id": "run-local"
+}

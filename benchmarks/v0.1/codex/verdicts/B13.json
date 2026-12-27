@@ -1,0 +1,47 @@
+{
+  "lead_id": "B13",
+  "run_id": "run-local",
+  "base_sha": "3377b77b57ac490683fc55ba395bdf05a0745116",
+  "pr_sha": "b88a8c14b721aa904b45c5dc6e7f899599f742",
+  "original_steps": 3,
+  "shrunk_steps_count": 3,
+  "probes_used": 3,
+  "spinner_elapsed_ms": 0,
+  "counterfactual_regressed_on_pr": null,
+  "disposition": {
+    "disposition": "confirmed",
+    "lead_id": "B13",
+    "oracle_id": "tier1.dead_control",
+    "shrunk_steps": [
+      {
+        "step_index": 0,
+        "action": {
+          "kind": "open",
+          "url": "/modals/confirm-delete"
+        },
+        "expected_route": "/modals/confirm-delete"
+      },
+      {
+        "step_index": 1,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"open-delete-modal\"]"
+        },
+        "expected_route": null
+      },
+      {
+        "step_index": 2,
+        "action": {
+          "kind": "click",
+          "target": "[data-testid=\"confirm-delete-btn\"]"
+        },
+        "expected_route": null
+      }
+    ],
+    "replays_failed": 3,
+    "replays_total": 3,
+    "base_sha": "3377b77b57ac490683fc55ba395bdf05a0745116",
+    "pr_sha": "b88a8c14b721aa904b45c5dc6e7f899599f742",
+    "ledger_seq": 0
+  }
+}

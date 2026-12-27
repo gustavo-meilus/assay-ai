@@ -1,0 +1,7 @@
+{
+  "run_name": "bench-antigravity",
+  "merged_states": 12,
+  "ledger_entries": 124,
+  "ledger_valid": true,
+  "archive_path": "assay/runs/archive/bench-antigravity/summary.json"
+}

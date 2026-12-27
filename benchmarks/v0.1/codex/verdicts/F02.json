@@ -1,0 +1,17 @@
+{
+  "lead_id": "F02",
+  "run_id": "run-local",
+  "base_sha": "3377b77b57ac490683fc55ba395bdf05a0745116",
+  "pr_sha": "b88a8c14b721aa904b45c5dc6e7f899599f742",
+  "original_steps": 1,
+  "shrunk_steps_count": 1,
+  "probes_used": 0,
+  "spinner_elapsed_ms": 0,
+  "counterfactual_regressed_on_pr": null,
+  "disposition": {
+    "disposition": "flaky_suspect",
+    "lead_id": "F02",
+    "failures": 1,
+    "total": 3
+  }
+}

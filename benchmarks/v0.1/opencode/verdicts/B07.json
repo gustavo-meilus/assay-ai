@@ -1,11 +1,12 @@
 {
   "lead_id": "B07",
   "run_id": "run-local",
-  "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
-  "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+  "base_sha": "c11d9a37c39df6d2c8ad7ba4488549a7708d6fde",
+  "pr_sha": "4f631617281f785c1f8c6c7f95ef2c834e177f7e",
   "original_steps": 3,
   "shrunk_steps_count": 3,
   "probes_used": 3,
+  "spinner_elapsed_ms": 0,
   "counterfactual_regressed_on_pr": null,
   "disposition": {
     "disposition": "confirmed",
@@ -40,8 +41,8 @@
     ],
     "replays_failed": 3,
     "replays_total": 3,
-    "base_sha": "354fb0c07b404e1962ef8f403bafd89d586eb00a",
-    "pr_sha": "91ce266a8abe40643c11009a0822014a7adef024",
+    "base_sha": "c11d9a37c39df6d2c8ad7ba4488549a7708d6fde",
+    "pr_sha": "4f631617281f785c1f8c6c7f95ef2c834e177f7e",
     "ledger_seq": 0
   }
 }

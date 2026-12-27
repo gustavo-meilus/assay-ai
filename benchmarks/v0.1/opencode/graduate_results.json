@@ -13,8 +13,7 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.005357
+    }
   },
   "B02": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -30,8 +29,23 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.003085
+    }
+  },
+  "B03": {
+    "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B03.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
+    "exit_code": 0,
+    "stdout": {
+      "command": "graduate",
+      "status": "ok",
+      "data": {
+        "lead_id": "B03",
+        "generated_files": [
+          "tests/generated/b03.spec.ts",
+          "tests/generated/b03.assay.yaml"
+        ],
+        "shrunk_steps": 2
+      }
+    }
   },
   "B04": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B04.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -47,8 +61,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.003155
+    }
   },
   "B05": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B05.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -64,8 +77,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.00724
+    }
   },
   "B06": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B06.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -81,8 +93,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.003554
+    }
   },
   "B07": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B07.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -98,8 +109,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.004539
+    }
   },
   "B08": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B08.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -115,8 +125,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.004171
+    }
   },
   "B09": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B09.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -132,8 +141,7 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.003882
+    }
   },
   "B10": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B10.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -149,8 +157,7 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.003433
+    }
   },
   "B11": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B11.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -166,8 +173,7 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.009395
+    }
   },
   "B12": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B12.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -183,8 +189,7 @@
         ],
         "shrunk_steps": 2
       }
-    },
-    "wall_clock_secs": 0.004708
+    }
   },
   "B13": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B13.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -200,8 +205,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.005951
+    }
   },
   "B14": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B14.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -217,8 +221,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.003552
+    }
   },
   "B15": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/B15.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -234,8 +237,7 @@
         ],
         "shrunk_steps": 3
       }
-    },
-    "wall_clock_secs": 0.004422
+    }
   },
   "C01": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/C01.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -249,7 +251,7 @@
         "reason": "Discarded leads cannot graduate into regression tests."
       }
     },
-    "wall_clock_secs": 0.004387
+    "wall_clock_secs": 0.003129
   },
   "C02": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/C02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -263,7 +265,7 @@
         "reason": "Discarded leads cannot graduate into regression tests."
       }
     },
-    "wall_clock_secs": 0.003859
+    "wall_clock_secs": 0.003038
   },
   "F01": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/F01.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -277,7 +279,7 @@
         "reason": "Only 3/3 Drone-confirmed verdicts may graduate."
       }
     },
-    "wall_clock_secs": 0.003906
+    "wall_clock_secs": 0.003224
   },
   "F02": {
     "command": "assay graduate /tmp/assay-bench-opencode/assay/runs/bench-opencode/verdicts/F02.json --format both --root /tmp/assay-bench-opencode --run-dir /tmp/assay-bench-opencode/assay/runs/bench-opencode --json",
@@ -291,6 +293,6 @@
         "reason": "Only 3/3 Drone-confirmed verdicts may graduate."
       }
     },
-    "wall_clock_secs": 0.002956
+    "wall_clock_secs": 0.002864
   }
 }
