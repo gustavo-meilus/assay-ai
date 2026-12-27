@@ -8,6 +8,7 @@ ASSAY_INSTALL_DIR="${ASSAY_INSTALL_DIR:-$HOME/.local/bin}"
 ASSAY_VERSION="${ASSAY_VERSION:-latest}"
 DRY_RUN=0
 TMP_DIR=""
+STAGE_FILE=""
 
 usage() {
   cat <<'EOF'
@@ -31,6 +32,9 @@ die() {
 
 cleanup() {
   rc=$?
+  if [ -n "$STAGE_FILE" ] && [ -f "$STAGE_FILE" ]; then
+    rm -f "$STAGE_FILE"
+  fi
   if [ -n "$TMP_DIR" ] && [ -d "$TMP_DIR" ]; then
     rm -rf "$TMP_DIR"
   fi
@@ -188,7 +192,7 @@ main() {
   fetch_file "$checksums_url" "$checksums_file"
 
   if [ "$tag" = "latest" ]; then
-    match_line="$(grep -E "  assay-[^ ]+-${platform}\\.tar\\.gz\$" "$checksums_file" | head -n 1 || true)"
+    match_line="$(grep -E "  assay-[^ /]+-${platform}\\.tar\\.gz\$" "$checksums_file" | head -n 1 || true)"
   else
     match_line="$(grep -F "  ${archive_display}" "$checksums_file" | head -n 1 || true)"
   fi
@@ -213,8 +217,11 @@ main() {
   [ -f "${extract_dir}/assay" ] || die "archive ${archive_name} did not contain binary 'assay'"
 
   mkdir -p "$ASSAY_INSTALL_DIR"
-  chmod 0755 "${extract_dir}/assay"
-  mv -f "${extract_dir}/assay" "$install_path"
+  STAGE_FILE="${ASSAY_INSTALL_DIR%/}/.assay.tmp.$$"
+  cp "${extract_dir}/assay" "$STAGE_FILE"
+  chmod 0755 "$STAGE_FILE"
+  mv -f "$STAGE_FILE" "$install_path"
+  STAGE_FILE=""
 
   printf 'Installed assay to %s (SHA-256 verified: %s)\n' "$install_path" "$actual_sha"
   case ":$PATH:" in

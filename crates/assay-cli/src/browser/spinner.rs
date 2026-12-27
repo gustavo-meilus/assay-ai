@@ -46,6 +46,11 @@ pub const fn visible_spinner_probe_js() -> &'static str {
     if (!el.isConnected) continue;
     if (el.getAttribute('aria-hidden') === 'true') continue;
     if (el.getAttribute('aria-busy') === 'false') continue;
+    if (
+      el.getAttribute('role') === 'progressbar' &&
+      el.hasAttribute('aria-valuenow') &&
+      el.getAttribute('aria-busy') !== 'true'
+    ) continue;
     const style = window.getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) <= 0) continue;
     const r = el.getBoundingClientRect();
@@ -253,5 +258,13 @@ mod tests {
         assert!(js.contains("getBoundingClientRect"));
         assert!(js.contains("aria-hidden"));
         assert!(js.contains("getAttribute('aria-busy') === 'false'"));
+    }
+
+    #[test]
+    fn probe_js_excludes_determinate_progressbar_without_aria_busy() {
+        let js = visible_spinner_probe_js();
+        assert!(js.contains("el.getAttribute('role') === 'progressbar'"));
+        assert!(js.contains("el.hasAttribute('aria-valuenow')"));
+        assert!(js.contains("el.getAttribute('aria-busy') !== 'true'"));
     }
 }

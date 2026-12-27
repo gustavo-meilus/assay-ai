@@ -107,17 +107,19 @@ if ($tag -eq 'latest') {
 $checksumsUrl = "$baseUrl/SHA256SUMS.txt"
 $archiveUrl = "$baseUrl/$archiveName"
 
-if ($DryRun) {
+if ($DryRun -or $WhatIfPreference) {
     $plan = [PSCustomObject]@{
-        Repo          = $Repo
-        Platform      = $platform
-        Version       = $tag
-        ChecksumsUrl  = $checksumsUrl
-        ArchiveUrl    = $archiveUrl
-        InstallPath   = $installPath
+        Repo           = $Repo
+        Platform       = $platform
+        Version        = $tag
+        ChecksumsUrl   = $checksumsUrl
+        ArchiveUrl     = $archiveUrl
+        InstallPath    = $installPath
         UpdateUserPath = (-not $NoPathUpdate)
+        WindowsScope   = 'Offline CLI only in v0.1.0; live CDP/Drone requires WSL2 or ghcr.io/gustavo-meilus/assay'
     }
     $plan | Format-List
+    Write-Information -MessageData 'Note (v0.1.0 Windows scope): Native assay.exe supports offline CLI workflows (init, update, status, impact, validate, oracle eval, graduate, archive). Live CDP/Drone execution (browser, stg, drone) requires WSL2 or ghcr.io/gustavo-meilus/assay.' -InformationAction Continue
     exit 0
 }
 
@@ -179,6 +181,7 @@ try {
     }
 
     Write-Information -MessageData "Installed assay.exe to $installPath (SHA-256 verified: $actualHash)" -InformationAction Continue
+    Write-Information -MessageData 'Note (v0.1.0 Windows scope): Native assay.exe supports offline CLI workflows (init, update, status, impact, validate, oracle eval, graduate, archive). Live CDP/Drone execution (browser, stg, drone) requires WSL2 or ghcr.io/gustavo-meilus/assay.' -InformationAction Continue
 }
 finally {
     if (Test-Path -Path $tempDir) {

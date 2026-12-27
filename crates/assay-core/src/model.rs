@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 /// Deterministic `SHA-256` hex identifier for a normalized UI/grey-box state.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -267,11 +268,71 @@ pub struct UnverifiedLead {
     pub run_id: String,
 }
 
+/// Validation error returned when deserializing a malformed `ConfirmedVerdict`.
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
+pub enum ConfirmedVerdictError {
+    #[error("confirmed verdict requires 3/3 matching failures, got {failed}/{total}")]
+    InvalidReplayCount { failed: u8, total: u8 },
+    #[error("confirmed verdict lead_id must not be empty")]
+    EmptyLeadId,
+    #[error("confirmed verdict oracle_id must not be empty")]
+    EmptyOracleId,
+    #[error("confirmed verdict shrunk_steps must not be empty")]
+    EmptyShrunkSteps,
+}
+
+#[derive(Deserialize)]
+struct RawConfirmedVerdict {
+    lead_id: String,
+    oracle_id: String,
+    shrunk_steps: Vec<TransitionStep>,
+    replays_failed: u8,
+    replays_total: u8,
+    base_sha: String,
+    pr_sha: String,
+    ledger_seq: u64,
+}
+
+impl TryFrom<RawConfirmedVerdict> for ConfirmedVerdict {
+    type Error = ConfirmedVerdictError;
+
+    fn try_from(raw: RawConfirmedVerdict) -> Result<Self, Self::Error> {
+        if raw.replays_failed != 3 || raw.replays_total != 3 {
+            return Err(ConfirmedVerdictError::InvalidReplayCount {
+                failed: raw.replays_failed,
+                total: raw.replays_total,
+            });
+        }
+        if raw.lead_id.trim().is_empty() {
+            return Err(ConfirmedVerdictError::EmptyLeadId);
+        }
+        if raw.oracle_id.trim().is_empty() {
+            return Err(ConfirmedVerdictError::EmptyOracleId);
+        }
+        if raw.shrunk_steps.is_empty() {
+            return Err(ConfirmedVerdictError::EmptyShrunkSteps);
+        }
+        Ok(Self {
+            lead_id: raw.lead_id,
+            oracle_id: raw.oracle_id,
+            shrunk_steps: raw.shrunk_steps,
+            replays_failed: raw.replays_failed,
+            replays_total: raw.replays_total,
+            base_sha: raw.base_sha,
+            pr_sha: raw.pr_sha,
+            ledger_seq: raw.ledger_seq,
+        })
+    }
+}
+
 /// Confirmed `3/3` Drone verdict.
 ///
 /// Fields are private so only `crate::verify` can mint a `ConfirmedVerdict`
-/// after checking the clean-room `3/3` reproducibility invariant.
+/// after checking the clean-room `3/3` reproducibility invariant. Deserialization
+/// validates the `3/3` replay ratio, non-empty trimmed identifiers, and non-empty
+/// shrunk steps to reject forged JSON payloads.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "RawConfirmedVerdict")]
 pub struct ConfirmedVerdict {
     lead_id: String,
     oracle_id: String,
@@ -373,4 +434,78 @@ pub struct OracleFinding {
 pub enum GraduationFormat {
     PlaywrightTs,
     AssayYaml,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::verify::DroneDisposition;
+
+    fn valid_verdict_json(
+        lead_id: &str,
+        oracle_id: &str,
+        replays_failed: u8,
+        replays_total: u8,
+        steps_json: &str,
+    ) -> String {
+        format!(
+            r#"{{
+  "lead_id": "{lead_id}",
+  "oracle_id": "{oracle_id}",
+  "shrunk_steps": {steps_json},
+  "replays_failed": {replays_failed},
+  "replays_total": {replays_total},
+  "base_sha": "base123",
+  "pr_sha": "pr456",
+  "ledger_seq": 7
+}}"#
+        )
+    }
+
+    const ONE_STEP: &str =
+        r#"[{"step_index":0,"action":{"kind":"open","url":"/checkout"},"expected_route":"/checkout"}]"#;
+
+    #[test]
+    fn confirmed_verdict_deserializes_valid_three_of_three_payload() {
+        let json = valid_verdict_json("lead-001", "tier1.http_5xx", 3, 3, ONE_STEP);
+        let parsed: Result<ConfirmedVerdict, _> = serde_json::from_str(&json);
+        assert!(parsed.is_ok());
+        if let Ok(verdict) = parsed {
+            assert_eq!(verdict.lead_id(), "lead-001");
+            assert_eq!(verdict.oracle_id(), "tier1.http_5xx");
+            assert_eq!(verdict.replays_failed(), 3);
+            assert_eq!(verdict.replays_total(), 3);
+            assert_eq!(verdict.shrunk_steps().len(), 1);
+        }
+
+        let disp_json = format!(
+            r#"{{"disposition":"confirmed","lead_id":"lead-001","oracle_id":"tier1.http_5xx","shrunk_steps":{ONE_STEP},"replays_failed":3,"replays_total":3,"base_sha":"b","pr_sha":"p","ledger_seq":1}}"#
+        );
+        let disp: Result<DroneDisposition, _> = serde_json::from_str(&disp_json);
+        assert!(matches!(disp, Ok(DroneDisposition::Confirmed(_))));
+    }
+
+    #[test]
+    fn confirmed_verdict_rejects_forged_payloads() {
+        let forged_cases = [
+            valid_verdict_json("lead-001", "tier1.http_5xx", 0, 3, ONE_STEP),
+            valid_verdict_json("lead-001", "tier1.http_5xx", 2, 3, ONE_STEP),
+            valid_verdict_json("lead-001", "tier1.http_5xx", 3, 4, ONE_STEP),
+            valid_verdict_json("   ", "tier1.http_5xx", 3, 3, ONE_STEP),
+            valid_verdict_json("lead-001", "  \t ", 3, 3, ONE_STEP),
+            valid_verdict_json("lead-001", "tier1.http_5xx", 3, 3, "[]"),
+        ];
+
+        for json in &forged_cases {
+            assert!(
+                serde_json::from_str::<ConfirmedVerdict>(json).is_err(),
+                "expected ConfirmedVerdict rejection for: {json}"
+            );
+            let wrapped = format!(r#"{{"disposition":"confirmed",{}}}"#, json.trim_start_matches('{'));
+            assert!(
+                serde_json::from_str::<DroneDisposition>(&wrapped).is_err(),
+                "expected DroneDisposition rejection for: {wrapped}"
+            );
+        }
+    }
 }

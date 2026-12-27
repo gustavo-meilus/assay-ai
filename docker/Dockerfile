@@ -22,7 +22,8 @@ RUN apt-get update \
     && useradd --system --gid assay --create-home --home-dir /home/assay assay \
     && mkdir -p /tmp/assay-runtime /workspace \
     && chown assay:assay /tmp/assay-runtime /workspace \
-    && chmod 0700 /tmp/assay-runtime
+    && chmod 0700 /tmp/assay-runtime \
+    && git config --system --add safe.directory /workspace
 
 COPY --from=builder /src/target/release/assay /usr/local/bin/assay
 
