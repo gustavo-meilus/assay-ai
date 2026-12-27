@@ -1,0 +1,12 @@
+.git/
+.github/
+benchmarks/
+target/
+tests/
+.assay-run/
+*.log
+*.sock
+*.tmp
+ARCHITECTURE.md
+ROADMAP.md
+implementation_plan.md
