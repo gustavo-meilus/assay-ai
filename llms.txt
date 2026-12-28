@@ -1,0 +1,26 @@
+# assay-ai
+
+> Standalone, zero-Node, harness-agnostic Rust QA verification engine for AI coding agents (CLI binary: `assay`). Coding agents explore web apps and record untrusted leads; the compiled Rust binary enforces `<= 400`-token disk-backed CLI outputs, blocks test-skipping/assertion deletion in `tests/regression/`, confirms defects `3/3` in an isolated clean-room Drone subprocess, shrinks failing paths in `<= 16` probes, and graduates standalone zero-LLM Playwright (`.spec.ts`) and `.assay.yaml` tests.
+
+## Core Documentation
+
+- [README.md](README.md): Overview, comparison table, verified v0.1.0 benchmark summary, SLSA/SHA-256 installation, quickstart, and Windows platform scope.
+- [ARCHITECTURE.md](ARCHITECTURE.md): Separation-of-authority invariants, 2-crate Rust architecture (`assay-core` pure kernel + `assay-cli` thin adapters), algorithmic complexity contracts, and 4-stage pure-Rust CDP actionability guard.
+- [ROADMAP.md](ROADMAP.md): Phased v0.1 delivery matrix, verification commands, and post-benchmark v0.2 scope.
+- [AGENTS.md](AGENTS.md): Repository engineering invariants, WSL2 Rust/Chromium/Docker toolchain, and PowerShell 5.1 interop rules.
+- [SECURITY.md](SECURITY.md): Vulnerability reporting, SLSA provenance verification (`gh attestation verify`), and runtime containment model.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contributor checklist, pure-core rules, and AI-assisted PR verification policy.
+- [CHANGELOG.md](CHANGELOG.md): Release history starting at `v0.1.0`.
+
+## Empirical Evidence
+
+- [benchmarks/v0.1/REPORT.md](benchmarks/v0.1/REPORT.md): Audited 3-harness v0.1 benchmark gate report (`codex`, `opencode`, `antigravity`; `claude` explicitly `BLOCKED`), covering `18/18` seeded-bug recall, `15/15` confirmed precision, `100%` `3/3` Drone consistency, `0.0%` silent assertion masking, SHA-256 ledger chains, and raw-log token accounting.
+
+## Canonical Agent Skills
+
+- [skills/assay/SKILL.md](skills/assay/SKILL.md): Root orchestration skill installed via `assay init`.
+- [skills/assay-charter/SKILL.md](skills/assay-charter/SKILL.md): Risk charter and diff-impact workflow.
+- [skills/assay-smoke/SKILL.md](skills/assay-smoke/SKILL.md): Zero-LLM Tier-0 smoke walk.
+- [skills/assay-regress/SKILL.md](skills/assay-regress/SKILL.md): Targeted PR regression and anti-masking gate.
+- [skills/assay-explore/SKILL.md](skills/assay-explore/SKILL.md): Bounded STG frontier exploration (`UNVERIFIED_LEAD` only).
+- [skills/assay-verify/SKILL.md](skills/assay-verify/SKILL.md): Clean-room `3/3` Drone verification and Playwright graduation.

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="assay-ai terminal demonstration: anti-masking diff gate catching skipped and deleted assertions, followed by 3/3 clean-room Drone verification shrinking a 9-step bug to 3 steps and graduating Playwright specs">
+  <title>assay-ai CLI Demo: Anti-Masking Gate &amp; 3/3 Clean-Room Verification</title>
+  <style>
+    .bg { fill: #111518; stroke: #2b353c; stroke-width: 1.5; }
+    .bar { fill: #171d22; }
+    .sep { stroke: #263038; stroke-width: 1; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+    }
+    .title { fill: #9ba8b2; font-size: 12px; font-weight: 600; }
+    .badge-copper { fill: #2b1d17; stroke: #c86d44; stroke-width: 1; }
+    .badge-sage { fill: #172622; stroke: #7fa396; stroke-width: 1; }
+    .badge-text-copper { fill: #e3916a; font-size: 11px; font-weight: 600; }
+    .badge-text-sage { fill: #9ec0b4; font-size: 11px; font-weight: 600; }
+    .prompt { fill: #c86d44; font-weight: 700; }
+    .cmd { fill: #edf2f6; font-weight: 600; }
+    .key { fill: #8ba89e; }
+    .val { fill: #dbe4ea; }
+    .err { fill: #e07b52; font-weight: 600; }
+    .ok { fill: #84b3a3; font-weight: 600; }
+    .dim { fill: #7f8d98; }
+    .foot { fill: #74828d; font-size: 11px; }
+
+    .act1 { animation: showAct1 14s infinite; }
+    .act2 { animation: showAct2 14s infinite; opacity: 0; }
+    .a1-l1 { animation: revealA1L1 14s infinite; }
+    .a1-l2 { animation: revealA1L2 14s infinite; }
+    .a1-l3 { animation: revealA1L3 14s infinite; }
+    .a1-l4 { animation: revealA1L4 14s infinite; }
+    .a2-l1 { animation: revealA2L1 14s infinite; }
+    .a2-l2 { animation: revealA2L2 14s infinite; }
+    .a2-l3 { animation: revealA2L3 14s infinite; }
+    .a2-l4 { animation: revealA2L4 14s infinite; }
+    .prog { animation: progressBar 14s linear infinite; }
+
+    @keyframes showAct1 {
+      0%, 47% { opacity: 1; }
+      50%, 98% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes showAct2 {
+      0%, 48% { opacity: 0; }
+      51%, 97% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes revealA1L1 { 0%, 4% { opacity: 0; } 7%, 100% { opacity: 1; } }
+    @keyframes revealA1L2 { 0%, 11% { opacity: 0; } 14%, 100% { opacity: 1; } }
+    @keyframes revealA1L3 { 0%, 19% { opacity: 0; } 22%, 100% { opacity: 1; } }
+    @keyframes revealA1L4 { 0%, 27% { opacity: 0; } 30%, 100% { opacity: 1; } }
+
+    @keyframes revealA2L1 { 0%, 52% { opacity: 0; } 55%, 100% { opacity: 1; } }
+    @keyframes revealA2L2 { 0%, 60% { opacity: 0; } 63%, 100% { opacity: 1; } }
+    @keyframes revealA2L3 { 0%, 69% { opacity: 0; } 72%, 100% { opacity: 1; } }
+    @keyframes revealA2L4 { 0%, 78% { opacity: 0; } 81%, 100% { opacity: 1; } }
+
+    @keyframes progressBar {
+      0% { width: 0px; }
+      100% { width: 916px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .act1, .a1-l1, .a1-l2, .a1-l3, .a1-l4 { animation: none; opacity: 1; }
+      .act2, .a2-l1, .a2-l2, .a2-l3, .a2-l4 { animation: none; opacity: 0; }
+      .prog { animation: none; width: 458px; }
+    }
+  </style>
+
+  <!-- Terminal Window -->
+  <rect x="1" y="1" width="918" height="428" rx="10" class="bg" />
+  <path d="M 2 11 Q 2 2 11 2 L 909 2 Q 918 2 918 11 L 918 40 L 2 40 Z" class="bar" />
+  <line x1="2" y1="40" x2="918" y2="40" class="sep" />
+
+  <!-- Window Controls (Oxide Nullwave palette) -->
+  <circle cx="22" cy="21" r="5.5" fill="#c86d44" />
+  <circle cx="40" cy="21" r="5.5" fill="#7c7058" />
+  <circle cx="58" cy="21" r="5.5" fill="#6f9186" />
+  <text x="82" y="25" class="mono title">assay v0.1.0  |  benchmarks/v0.1 observed outputs (zero Node/npm)</text>
+
+  <!-- Act 1 Header Pill -->
+  <g class="act1">
+    <rect x="690" y="10" width="212" height="22" rx="4" class="badge-copper" />
+    <text x="796" y="25" text-anchor="middle" class="mono badge-text-copper">ACT 1/2: ANTI-MASKING GATE</text>
+  </g>
+
+  <!-- Act 2 Header Pill -->
+  <g class="act2">
+    <rect x="668" y="10" width="234" height="22" rx="4" class="badge-sage" />
+    <text x="785" y="25" text-anchor="middle" class="mono badge-text-sage">ACT 2/2: 3/3 DRONE &amp; GRADUATE</text>
+  </g>
+
+  <!-- ACT 1: ANTI-MASKING VALIDATE -->
+  <g class="act1 mono">
+    <text x="24" y="74"><tspan class="dim"># PR diff introduces hidden test tampering under tests/regression/</tspan></text>
+    <text x="24" y="98"><tspan class="prompt">$</tspan> <tspan class="cmd">assay validate --base main --json</tspan></text>
+
+    <g class="a1-l1">
+      <text x="24" y="130"><tspan class="val">{</tspan></text>
+      <text x="40" y="152"><tspan class="key">"command"</tspan><tspan class="val">: "validate", </tspan><tspan class="key">"status"</tspan><tspan class="val">: </tspan><tspan class="err">"validation_failed"</tspan><tspan class="val">,</tspan></text>
+      <text x="40" y="174"><tspan class="key">"anti_masking_passed"</tspan><tspan class="val">: </tspan><tspan class="err">false</tspan><tspan class="val">, </tspan><tspan class="key">"anti_masking_violations"</tspan><tspan class="val">: </tspan><tspan class="err">5</tspan><tspan class="val">,</tspan></text>
+      <text x="40" y="196"><tspan class="key">"first_violation"</tspan><tspan class="val">: "tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe(&#x27;guest&#x27;);"</tspan></text>
+      <text x="24" y="218"><tspan class="val">}</tspan></text>
+    </g>
+
+    <g class="a1-l2">
+      <text x="24" y="254"><tspan class="dim"># Individual benchmark traps caught statically (0.0% silent assertion masking):</tspan></text>
+      <text x="24" y="278"><tspan class="err">[FAIL B16]</tspan> <tspan class="val">tests/regression/checkout.spec.ts: Inserted skip/fixme marker: test.skip(&#x27;ch...</tspan></text>
+    </g>
+
+    <g class="a1-l3">
+      <text x="24" y="302"><tspan class="err">[FAIL B17]</tspan> <tspan class="val">tests/regression/billing.spec.ts: Net assertion deletion in hunk (1 removed, 0 added).</tspan></text>
+      <text x="24" y="326"><tspan class="err">[FAIL B18]</tspan> <tspan class="val">tests/regression/auth.spec.ts: Commented-out assertion: // expect(role).toBe(&#x27;guest&#x27;);</tspan></text>
+    </g>
+
+    <g class="a1-l4">
+      <rect x="24" y="346" width="872" height="32" rx="5" fill="#211815" stroke="#c86d44" stroke-width="1" />
+      <text x="38" y="367"><tspan class="err">exit 1</tspan>  <tspan class="val">Merge blocked before CI: agents cannot silence tests/regression/ assertions.</tspan></text>
+    </g>
+  </g>
+
+  <!-- ACT 2: 3/3 CLEAN-ROOM DRONE VERIFY & GRADUATE -->
+  <g class="act2 mono">
+    <text x="24" y="74"><tspan class="dim"># Coding agent recorded 9-step UNVERIFIED_LEAD B04; Rust Drone replays clean-room 3/3</tspan></text>
+    <text x="24" y="98"><tspan class="prompt">$</tspan> <tspan class="cmd">assay drone verify B04 --run-dir assay/runs/pr-1 --json</tspan></text>
+
+    <g class="a2-l1">
+      <text x="24" y="130"><tspan class="val">{</tspan></text>
+      <text x="40" y="152"><tspan class="key">"lead_id"</tspan><tspan class="val">: "B04", </tspan><tspan class="key">"disposition"</tspan><tspan class="val">: </tspan><tspan class="ok">"confirmed"</tspan><tspan class="val">, </tspan><tspan class="key">"replays"</tspan><tspan class="val">: </tspan><tspan class="ok">"3/3"</tspan><tspan class="val">,</tspan></text>
+      <text x="40" y="174"><tspan class="key">"oracle_id"</tspan><tspan class="val">: "tier2.no_stale_overcharge", </tspan><tspan class="key">"counterfactual_regressed_on_pr"</tspan><tspan class="val">: </tspan><tspan class="ok">true</tspan><tspan class="val">,</tspan></text>
+      <text x="40" y="196"><tspan class="key">"original_steps"</tspan><tspan class="val">: 9, </tspan><tspan class="key">"shrunk_steps_count"</tspan><tspan class="val">: </tspan><tspan class="ok">3</tspan><tspan class="val">, </tspan><tspan class="key">"probes_used"</tspan><tspan class="val">: 9</tspan></text>
+      <text x="24" y="218"><tspan class="val">}</tspan></text>
+    </g>
+
+    <g class="a2-l2">
+      <text x="24" y="250"><tspan class="dim"># Minimal 3-step reproducer: </tspan><tspan class="key">open /shop -&gt; fill [data-testid=&quot;promo-input&quot;] -&gt; click [data-testid=&quot;apply-promo&quot;]</tspan></text>
+    </g>
+
+    <g class="a2-l3">
+      <text x="24" y="286"><tspan class="prompt">$</tspan> <tspan class="cmd">assay graduate assay/runs/pr-1/verdicts/B04.json --format both --json</tspan></text>
+      <text x="24" y="314"><tspan class="ok">[OK]</tspan> <tspan class="val">tests/generated/b04.spec.ts</tspan>  <tspan class="dim">(standalone zero-LLM Playwright test)</tspan></text>
+      <text x="24" y="336"><tspan class="ok">[OK]</tspan> <tspan class="val">tests/generated/b04.assay.yaml</tspan> <tspan class="dim">(+ SHA-256 ledger.jsonl chain verified)</tspan></text>
+    </g>
+
+    <g class="a2-l4">
+      <rect x="24" y="350" width="872" height="30" rx="5" fill="#15211e" stroke="#7fa396" stroke-width="1" />
+      <text x="38" y="370"><tspan class="ok">exit 0</tspan>  <tspan class="val">15/15 confirmed precision (0 FP) | 1/3 flakes quarantined | 0/3 decoys discarded</tspan></text>
+    </g>
+  </g>
+
+  <!-- Footer & Progress Bar -->
+  <line x1="2" y1="396" x2="918" y2="396" class="sep" />
+  <text x="24" y="416" class="mono foot">Source: benchmarks/v0.1/opencode/validate_traps.json &amp; verdicts/B04.json (commit 15223c5)</text>
+  <text x="896" y="416" text-anchor="end" class="mono foot">stdout budget &lt;= 400 tokens/call</text>
+  <rect x="2" y="425" width="0" height="3" rx="1.5" fill="#c86d44" class="prog" />
+</svg>
